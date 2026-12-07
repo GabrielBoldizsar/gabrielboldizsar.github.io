@@ -6,9 +6,9 @@
 
 const SITE = {
   name: 'Gabriel Boldizsar',
-  role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament · Civil resistance',
+  role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament',
   tagline: 'Peacebuilding in practice, and the record of it.',
-  intro: 'I’m Gabriel Boldizsar, a program coordinator and researcher working across international law, conflict resolution, human and international security, and nuclear policy. I’m a graduate student at The Fletcher School at Tufts and Program Coordinator at NuclearSpring. Most of my work happens in the room: building coalitions, running international programs, facilitating debate and convening people across fields. This site keeps the record of that work, and the research and writing that come out of it.',
+  intro: 'I’m Gabriel Boldizsar, a program coordinator and researcher in international law, conflict resolution, human and international security, and nuclear policy, at The Fletcher School and NuclearSpring. Most of my work happens in the room: building coalitions, running programs, convening debate. This is the record of it.',
   portrait: 'photos/portrait.jpg',
   aboutPortrait: 'photos/portrait-2.jpg',
   banner: 'photos/banner-ocean.jpg',   // wide photo on the home page; swap for a collage any time
@@ -21,6 +21,26 @@ const SITE = {
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-boldizsar2004' },
     { label: 'Instagram', url: 'https://www.instagram.com/boldizsaruu/' },
+  ],
+  certificates: [
+    { name: 'Introduction to International Humanitarian Law', by: 'International Committee of the Red Cross', date: 'December 2025' },
+    { name: 'ArcGIS Online Basics', by: 'Esri', date: 'December 2025' },
+    { name: 'Human Subjects Research', by: 'CITI Program', date: 'November 2025' },
+    { name: 'Hiroshima-ICAN Academy', by: 'Hiroshima Prefecture & ICAN', date: 'September 2025' },
+    { name: 'Certificate for Community Leadership', by: 'Grossmont Union High School District', date: '2022' },
+  ],
+  honors: [
+    { name: 'Magna Cum Laude', by: 'Soka University of America', date: '2026' },
+    { name: 'Merit Scholarship', by: 'Soka University of America', date: '2022–2025' },
+    { name: 'Dean’s List', by: 'Soka University of America', date: 'Multiple terms' },
+    { name: 'Outstanding Delegate Award', by: 'SUAMUNC I', date: '2025' },
+  ],
+  languages: [
+    { name: 'English', level: 'Native' },
+    { name: 'Spanish', level: 'Advanced · heritage speaker, California State Seal of Biliteracy' },
+    { name: 'Japanese', level: 'Intermediate–advanced · JLPT N3 equivalent, study in Kyoto and Osaka' },
+    { name: 'Portuguese', level: 'Beginner' },
+    { name: 'Arabic', level: 'Beginner · auditing at The Fletcher School' },
   ],
   independenceNote: 'All writing here is independent and self-published unless noted. Factual claims are sourced, pieces are dated, and any corrections are noted at the top of the piece.',
   about: `My work falls under one idea: peacebuilding, protecting human dignity in war and in peace. It runs along two tracks: **nuclear disarmament and advocacy**, and **conflict prevention and research**.
@@ -62,12 +82,6 @@ I speak English, Spanish (heritage speaker) and Japanese, and I studied in Kyoto
 ## In memory
 This work is dedicated to my father, **Michael Boldizsar**, and to **Lucas Colombo** and **Katherine Fitzpatrick**. They made me the person I am today, and without them I would not be who I am. I miss them dearly. Each of them instilled in me a deep desire to fight for peace, and I carry them into everything here.
 
-## Training & certificates
-- Introduction to International Humanitarian Law, International Committee of the Red Cross (December 2025)
-- ArcGIS Online Basics, Esri (December 2025)
-- Human Subjects Research, CITI Program (November 2025)
-- Hiroshima-ICAN Academy, Hiroshima Prefecture & ICAN (September 2025)
-
 ## How I write
 I write as an independent author. No outlet stands behind these pieces, so each one has to stand on its own: claims are sourced, pieces are dated, and when I get something wrong I say so at the top. Class papers are posted as submitted, with the course and date.`,
 };
@@ -75,8 +89,8 @@ I write as an independent author. No outlet stands behind these pieces, so each 
 /* The two tracks of the work (plus the organizational side). Entries join a track with  track: 'nuclear'  (or a list). */
 const TRACKS = {
   conflict: {
-    label: 'Conflict prevention & research',
-    nav: 'Conflict research',
+    label: 'Conflict Prevention & Research',
+    nav: 'Conflict Research',
     intro: 'The Fletcher School, the UN Team of Experts on the Rule of Law and Sexual Violence in Conflict, Praxis: The Fletcher Journal of Human Security, and the Genocide Prevention Advisory Network.',
     top: ['crsv-legal-researcher', 'cargo-southern-cone-migrants'],
     picks: {
@@ -85,8 +99,8 @@ const TRACKS = {
     },
   },
   nuclear: {
-    label: 'Nuclear disarmament & advocacy',
-    nav: 'Nuclear disarmament',
+    label: 'Nuclear Policy & Disarmament',
+    nav: 'Nuclear Policy',
     intro: 'NuclearSpring, the Nuclear Age Peace Foundation, ICAN and the Hiroshima-ICAN Academy, the Soka Institute for Global Solutions and Students for Nuclear Disarmament.',
     top: ['tpnw-revcon-2026', 'borrowed-stability'],
     picks: {
@@ -95,8 +109,8 @@ const TRACKS = {
     },
   },
   org: {
-    label: 'Organizational development',
-    nav: 'Organizational development',
+    label: 'Organizational Development',
+    nav: 'Organizational Development',
     intro: 'Programs, outreach, grants, brand and curricula at NuclearSpring, the Soka Institute for Global Solutions and Students for Nuclear Disarmament.',
     top: ['peace-pole-art-tour', 'sigs-research-program-assistant'],
     picks: {
@@ -531,6 +545,137 @@ The paper traces how the gangs used to justify these removals, MS-13 and Tren de
     note: 'Team report in progress, co-written with five classmates for Prof. Dyan Mazurana’s course. The full text will be posted once the group finalizes it.',
   },
 
+  {
+    id: 'when-courts-speak',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'When Courts Speak, and Power Refuses to Listen: Judicial Review, Executive Orders, and the Limits of Constitutional Governance',
+    date: '2026-05-11',
+    where: 'American Government & Politics (POLISCI 110), Soka University of America',
+    summary: 'The Ábrego García deportation as a test of whether judicial review works when the executive refuses to comply.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+    link: 'files/when-courts-speak-boldizsar.pdf',
+    linkLabel: 'Read the paper (PDF)',
+  },
+  {
+    id: 'civil-liberties-limits',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Civil Liberties, Civil Rights, and the Limits of Constitutional Equality in America',
+    date: '2026-04-13',
+    where: 'American Government & Politics (POLISCI 110), Soka University of America',
+    summary: 'How constitutional protections were narrowed in 2025 and 2026, from campus speech to voting and home searches.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+    link: 'files/civil-liberties-boldizsar.pdf',
+    linkLabel: 'Read the paper (PDF)',
+  },
+  {
+    id: 'executive-authority',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'The Expansion of Executive Authority: Constitutional Tensions in Contemporary Federal Power',
+    date: '2026-03-01',
+    where: 'American Government & Politics (POLISCI 110), Soka University of America',
+    summary: 'Separation of powers and the growth of presidential power over war-making and regulation.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+    link: 'files/executive-authority-boldizsar.pdf',
+    linkLabel: 'Read the paper (PDF)',
+  },
+  {
+    id: 'taiwan-regime',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Taiwan’s Contemporary Regime',
+    date: '2023-09-25',
+    where: 'State and Society (INTS/POLI 365W), Soka University of America',
+    summary: 'Taiwan’s transition from autocracy to liberal democracy, and the pressures it faces from China.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+  },
+  {
+    id: 'taiwan-sovereignty',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Assessing the Contemporary International Climate in Taiwan’s Hope for Continued Sovereignty',
+    date: '2023-05-07',
+    where: 'Introduction to International Relations (INTS 111), Soka University of America',
+    summary: 'Taiwan’s sovereignty, recognition and the U.S.–China dynamic around it.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+    link: 'files/taiwan-sovereignty-boldizsar.pdf',
+    linkLabel: 'Read the paper (PDF)',
+  },
+  {
+    id: 'japanese-internment',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Japanese Internment in America: Lasting Economic and Societal Effects',
+    date: '2023-03-07',
+    where: 'The American Experience (AMEREXP 200), Soka University of America',
+    summary: 'The long economic and social aftermath of Japanese American incarceration.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+    link: 'files/japanese-internment-boldizsar.pdf',
+    linkLabel: 'Read the paper (PDF)',
+  },
+  {
+    id: 'american-economic-power',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'The Rise of the American Economic Superpower: Power, Race and Immigration',
+    date: '2023',
+    where: 'The American Experience (AMEREXP 200), Soka University of America',
+    summary: 'How immigration law and racial hierarchy built U.S. economic power.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+  },
+  {
+    id: 'seeing-like-a-state-review',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Book Review: James Scott, Seeing Like a State',
+    date: '2023-01-12',
+    where: 'Authoritarian Politics research cluster, Soka University of America',
+    summary: 'Scott’s critique of top-down state planning, and where it falls short today.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+  },
+  {
+    id: 'pacific-indigeneity',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Indigenous Cultural Preservation and Identity in Movement',
+    date: '2022-12-15',
+    where: 'Introduction to the Pacific Basin (PACBASIN 100), Soka University of America',
+    summary: 'Indigeneity as identity rather than territory: the Bajau, Akha, Ngäbe-Buglé and Pacific peoples.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+  },
+  {
+    id: 'japan-conservatism',
+    type: 'papers',
+    org: 'soka',
+    archived: true,
+    label: 'Coursework',
+    title: 'Nationalistic and Conservative Ideology in Japan’s Politics',
+    date: '2022-12-10',
+    where: 'Introduction to Peace Studies (INTS 114), Soka University of America',
+    summary: 'Kishi Nobusuke’s legacy in the LDP and its effect on Japan’s regional relationships.',
+    note: 'Earlier coursework, kept in the archive as a record. Posted as submitted.',
+  },
+
   /* ================= RESEARCH ================= */
   {
     id: 'from-canvas-to-change',
@@ -752,6 +897,7 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
   },
   {
     id: 'peace-pole-art-tour',
+    role: true,
     until: 'present',
     org: 'nuclearspring',
     type: 'experiences',
@@ -824,6 +970,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'students-for-nuclear-disarmament',
+    role: true,
     until: '2026',
     org: 'soka',
     type: 'experiences',
@@ -836,6 +983,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-nuclear-politics',
+    role: true,
     until: '2026',
     org: 'soka',
     type: 'experiences',
@@ -849,6 +997,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-research-program-assistant',
+    role: true,
     image: 'photos/sigs-cohort.jpg',
     until: '2026',
     org: 'soka',
@@ -864,6 +1013,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   /* ---- Conflict prevention & research ---- */
   {
     id: 'crsv-legal-researcher',
+    role: true,
     until: 'present',
     org: 'fletcher',
     type: 'experiences',
@@ -877,6 +1027,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'praxis-staff-editor',
+    role: true,
     until: 'present',
     org: 'fletcher',
     type: 'experiences',
@@ -900,6 +1051,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'gpanet',
+    role: true,
     org: 'soka',
     type: 'experiences',
     track: 'conflict',
@@ -911,6 +1063,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-prea',
+    role: true,
     until: '2026',
     org: 'soka',
     type: 'experiences',
@@ -937,10 +1090,11 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   /* ---- Building organizations ---- */
   {
     id: 'internship-pathway',
+    role: true,
     label: 'Curriculum design',
     org: 'nuclearspring',
     type: 'experiences',
-    track: 'org',
+    track: ['nuclear', 'org'],
     featured: true,
     title: 'Co-developer, Nuclear Disarmament Internship Pathway',
     date: '2026-08',
@@ -950,10 +1104,11 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'nuclearspring-org-building',
+    role: true,
     image: 'photos/revcon-exhibit-team.jpg',
     org: 'nuclearspring',
     type: 'experiences',
-    track: 'org',
+    track: ['nuclear', 'org'],
     title: 'Team, grants, brand and outreach at NuclearSpring',
     date: '2026-06',
     where: 'NuclearSpring',
@@ -962,10 +1117,11 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-gce',
+    role: true,
     until: '2025',
     org: 'soka',
     type: 'experiences',
-    track: 'org',
+    track: ['nuclear', 'org'],
     title: 'Global Citizenship Education Conferences',
     date: '2023-07',
     where: 'Soka Institute for Global Solutions',

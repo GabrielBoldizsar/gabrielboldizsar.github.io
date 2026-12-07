@@ -4,13 +4,13 @@
   const app = $('#app');
 
   const TYPES = {
-    writing:     { label: 'Writing',     single: 'Essay',       intro: 'Essays, articles and commentary. Independent, sourced, and written to hold up.' },
-    research:    { label: 'Research',    single: 'Research',    intro: 'Research projects, investigations and works in progress.' },
-    papers:      { label: 'Papers',      single: 'Class paper', intro: 'Selected coursework, shown with the class and term it was written for.' },
-    media:       { label: 'Media',       single: 'Appearance',  intro: 'Press, talks, and the accounts I’ve run or been featured on.' },
-    experiences: { label: 'Experiences & work', single: 'Experience', intro: 'Roles, conferences, programs and networks I’ve been part of.' },
-    art:         { label: 'Art',         single: 'Artwork',     intro: 'Collage work for peace, and photographs through my own lens.' },
-    photos:      { label: 'Photo albums', single: 'Photo',      intro: 'Albums from the work, event by event.' },
+    writing:     { label: 'Writing',      single: 'Essay' },
+    research:    { label: 'Writing',      single: 'Research' },
+    papers:      { label: 'Writing',      single: 'Class paper' },
+    media:       { label: 'Media',        single: 'Media' },
+    experiences: { label: 'Experiences',  single: 'Experience' },
+    art:         { label: 'Art',          single: 'Artwork' },
+    photos:      { label: 'Photo Archive', single: 'Photo' },
   };
   const TR = typeof TRACKS === 'object' ? TRACKS : {};
   const OR = typeof ORGS === 'object' ? ORGS : {};
@@ -19,12 +19,16 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const entries = ENTRIES.filter((e) => TYPES[e.type]).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const byId = (id) => entries.find((e) => e.id === id);
-  const works = entries.filter((e) => e.type !== 'photos' && e.type !== 'art');
   const photos = entries.filter((e) => e.type === 'photos');
   const WRITING = ['writing', 'research', 'papers'];
   const isWriting = (e) => WRITING.includes(e.type);
-  const kindOf = (e) => e.label || TYPES[e.type].single;
-  const writingList = () => works.filter(isWriting).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.date || '').localeCompare(a.date || ''));
+  const isWork = (e) => e.type === 'experiences' && e.role;
+  const isInvolvement = (e) => (e.type === 'experiences' && !e.role) || e.type === 'media';
+  const works = entries.filter((e) => e.type !== 'photos' && e.type !== 'art');
+  const pinFirst = (list) => [...list].sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
+  const kindOf = (e) => e.label || (isWork(e) ? 'Role' : TYPES[e.type].single);
+  const orgShort = (e) => (e.org && OR[e.org] ? OR[e.org].short || OR[e.org].name : '');
+  const year = (e) => (e.date || '').slice(0, 4);
 
   function fmtDate(d) {
     if (!d) return '';
@@ -35,6 +39,7 @@
     return dt.toLocaleDateString('en-US', opts);
   }
   const when = (e) => (e.until ? `${fmtDate(e.date)} – ${fmtDate(e.until)}` : fmtDate(e.date));
+  const yearSpan = (e) => (e.until ? `${year(e)}–${e.until === 'present' ? 'now' : e.until.slice(0, 4)}` : year(e));
 
   function inline(s) {
     return esc(s)
@@ -59,7 +64,7 @@
     }).join('');
   }
 
-  // Social accounts open their link; everything else gets its own page.
+  // Social accounts and press open their link; everything else gets its own page.
   const isExt = (e) => !e.body && !!e.link && e.type === 'media';
   const href = (e) => (isExt(e) ? e.link : '#/read/' + e.id);
   const extAttrs = (e) => (isExt(e) ? ' target="_blank" rel="noopener"' : '');
@@ -68,24 +73,23 @@
   const inOrg = (k) => entries.filter((e) => e.org === k);
   const albumOf = (id) => photos.filter((p) => p.event === id);
   const linksHtml = (links) => (links && links.length ? `<p class="org-links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</p>` : '');
+  const meta = (e) => [kindOf(e), isWriting(e) ? '' : orgShort(e), yearSpan(e)].filter(Boolean).join(' · ');
 
+  /* Title-forward card: picture (if any), a short label line, the title. Summaries live on the item's own page. */
   function card(e) {
-    const t = TYPES[e.type];
-    return `<a class="card${e.image ? ' has-img' : ''}" href="${esc(href(e))}"${extAttrs(e)}>
+    return `<a class="card${e.image ? ' has-img' : ''}" href="${esc(href(e))}"${extAttrs(e)} data-t="${e.type}">
       ${e.image ? `<img class="card-img" src="${esc(e.image)}" alt="" loading="lazy">` : ''}
-      <p class="kicker">${esc(kindOf(e))}${e.where ? ' · ' + esc(e.where) : ''}</p>
+      <p class="kicker">${esc(meta(e))}</p>
       <h3>${esc(e.title)}${isExt(e) ? ' <span class="ext">↗</span>' : ''}</h3>
-      ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
-      <div class="meta"><span>${when(e)}</span></div>
     </a>`;
   }
+  const grid = (list) => `<div class="grid">${list.map(card).join('')}</div>`;
 
   function photo(e) {
-    const inner = `<img src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy"><figcaption><strong>${esc(e.title)}</strong>${e.where ? `<span>${esc(e.where)}</span>` : ''}${e.date ? `<span class="d">${fmtDate(e.date)}</span>` : ''}</figcaption>`;
+    const inner = `<img src="${esc(e.image)}" alt="${esc(e.title)}" loading="lazy"><figcaption><strong>${esc(e.title)}</strong>${e.where ? `<span>${esc(e.where)}</span>` : ''}</figcaption>`;
     return e.type === 'art' ? `<a class="photo" href="#/read/${esc(e.id)}">${inner}</a>` : `<figure class="photo">${inner}</figure>`;
   }
   const gallery = (list) => `<div class="gallery">${list.map(photo).join('')}</div>`;
-  const pinFirst = (list) => [...list].sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
 
   function albums(list) {
     const keys = [...Object.keys(AL), ...new Set(list.map((p) => p.event).filter((k) => k && !AL[k]))];
@@ -93,63 +97,48 @@
       const ps = pinFirst(list.filter((p) => p.event === k));
       if (!ps.length) return '';
       const label = AL[k] || (byId(k) || {}).title || k;
-      return `<details class="album" open><summary><span>${esc(label)}</span><span class="count">${ps.length} photo${ps.length > 1 ? 's' : ''}</span></summary>
+      return `<details class="album"><summary><span>${esc(label)}</span><span class="count">${ps.length}</span></summary>
         ${byId(k) ? `<p class="album-link"><a href="#/read/${esc(k)}">About this →</a></p>` : ''}${gallery(ps)}</details>`;
     }).join('');
     const loose = list.filter((p) => !p.event);
-    if (loose.length) html += `<details class="album" open><summary><span>More</span><span class="count">${loose.length}</span></summary>${gallery(loose)}</details>`;
+    if (loose.length) html += `<details class="album"><summary><span>More</span><span class="count">${loose.length}</span></summary>${gallery(loose)}</details>`;
     return html;
   }
 
-  function miniRow(e) {
-    return `<li><a href="${esc(href(e))}"${extAttrs(e)}><span class="mr-t">${esc(e.title)}</span><span class="mr-m">${esc(kindOf(e))} · ${when(e)}</span></a></li>`;
+  function titleRow(e) {
+    return `<li><a href="${esc(href(e))}"${extAttrs(e)}><span class="mr-t">${esc(e.title)}</span><span class="mr-m">${esc(meta(e))}</span></a></li>`;
   }
+  const titleList = (list) => `<ul class="picks">${list.map(titleRow).join('')}</ul>`;
 
   function subscribeBox() {
     return SITE.substackUrl ? `<div class="subscribe"><p>Get new writing by email.</p><a class="btn" href="${esc(SITE.substackUrl)}" target="_blank" rel="noopener">Subscribe on Substack</a></div>` : '';
   }
 
+  /* Three-part breakdown used by track and organization pages. */
+  function breakdown(items) {
+    const parts = [
+      ['Work', items.filter(isWork)],
+      ['Writing', pinFirst(items.filter(isWriting).filter((e) => !e.archived))],
+      ['Involvement', items.filter(isInvolvement)],
+      ['Art', items.filter((e) => e.type === 'art')],
+    ].filter(([, l]) => l.length);
+    return parts.map(([label, list]) => `<section class="part"><div class="sechead"><h2>${label}</h2><span class="count">${list.length}</span></div>${grid(list)}</section>`).join('');
+  }
+
   /* ---------- home ---------- */
   function trackTiles() {
-    const keys = Object.keys(TR);
+    const keys = Object.keys(TR).filter((k) => k !== 'org');
     if (!keys.length) return '';
     const tile = (k) => {
       const t = TR[k];
       const picks = (t.top || []).map(byId).filter(Boolean).slice(0, 2);
       return `<div class="track track-${k}">
         <a class="track-title" href="#/track/${k}">${esc(t.label)}</a>
-        <p class="desc">${esc(t.intro)}</p>
-        ${picks.length ? `<ul class="picks">${picks.map(miniRow).join('')}</ul>` : ''}
-        <a class="go" href="#/track/${k}">See all of it →</a>
+        ${picks.length ? titleList(picks) : ''}
+        <a class="go" href="#/track/${k}">Explore ${esc(t.nav || t.label)} →</a>
       </div>`;
     };
-    const two = keys.filter((k) => k !== 'org'), rest = keys.filter((k) => k === 'org');
-    return `<section><div class="sechead"><h2>Peacebuilding</h2></div>
-      <div class="tracks">${two.map(tile).join('')}</div>
-      ${rest.length ? `<p class="support-label">Underneath both: organizational development</p><div class="tracks tracks-support">${rest.map(tile).join('')}</div>` : ''}
-    </section>`;
-  }
-
-  function orgPanel(k) {
-    const o = OR[k], items = inOrg(k);
-    const groups = [
-      ['Experiences & work', items.filter((e) => e.type === 'experiences')],
-      ['Writing', items.filter(isWriting)],
-      ['Media', items.filter((e) => e.type === 'media')],
-    ].filter(([, l]) => l.length);
-    const pics = o.strip || [];
-    const short = o.short || o.name.split(',')[0].split(' & ')[0];
-    return `<details class="org">
-      <summary><span class="org-name">${esc(o.name)}</span><span class="org-role">${esc(o.role)} · ${esc(o.period)}</span></summary>
-      <div class="org-body">
-        <p>${esc(o.summary)}</p>
-        ${linksHtml(o.links)}
-        ${pics.length ? `<div class="strip">${pics.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>` : ''}
-        ${courses(o)}
-        ${groups.map(([label, list]) => `<details class="sub"><summary>${label} <span class="count">${list.length}</span></summary><ul class="picks">${list.map(miniRow).join('')}</ul></details>`).join('')}
-        <a class="go" href="#/org/${k}">Open the full ${esc(short)} page →</a>
-      </div>
-    </details>`;
+    return `<section><div class="sechead"><h2>Peacebuilding</h2></div><div class="tracks">${keys.map(tile).join('')}</div></section>`;
   }
 
   function courses(o) {
@@ -157,8 +146,23 @@
     return `<details class="sub"><summary>Courses <span class="count">${o.courses.length}</span></summary><ul class="picks courses">${o.courses.map((c) => `<li><span class="mr-t">${esc(c.name)}</span><span class="mr-m">${esc([c.term, c.who].filter(Boolean).join(' · '))}</span></li>`).join('')}</ul></details>`;
   }
 
+  function orgPanel(k) {
+    const o = OR[k], items = inOrg(k).filter((e) => !e.archived);
+    const groups = [['Work', items.filter(isWork)], ['Writing', pinFirst(items.filter(isWriting))], ['Involvement', items.filter(isInvolvement)]].filter(([, l]) => l.length);
+    const pics = o.strip || [];
+    return `<details class="org">
+      <summary><span class="org-name">${esc(o.name)}</span><span class="org-role">${esc(o.role)} · ${esc(o.period)}</span></summary>
+      <div class="org-body">
+        ${pics.length ? `<div class="strip">${pics.map((src) => `<img src="${esc(src)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+        ${courses(o)}
+        ${groups.map(([label, list]) => `<details class="sub"><summary>${label} <span class="count">${list.length}</span></summary>${titleList(list)}</details>`).join('')}
+        <a class="go" href="#/org/${k}">Open ${esc(o.short || o.name)} →</a>
+      </div>
+    </details>`;
+  }
+
   function home() {
-    const latest = works.filter((e) => ['writing', 'papers', 'research'].includes(e.type) && (e.body || e.link)).slice(0, 3);
+    const latest = works.filter((e) => isWriting(e) && !e.archived && (e.body || e.link)).slice(0, 5);
     return `<section class="hero${SITE.portrait ? ' has-portrait' : ''}">
         ${SITE.heroArt ? `<div class="hero-art" style="background-image:url('${esc(SITE.heroArt)}')" aria-hidden="true"></div>` : ''}
         <div class="hero-text">
@@ -166,8 +170,8 @@
           <h1>${esc(SITE.tagline)}</h1>
           <p class="lede">${esc(SITE.intro)}</p>
           <div class="cta">
-            ${SITE.substackUrl ? `<a class="btn" href="${esc(SITE.substackUrl)}" target="_blank" rel="noopener">Subscribe on Substack</a>` : '<a class="btn" href="#/work">See the work</a>'}
-            <a class="btn ghost" href="#/writing">Read the writing</a>
+            <a class="btn" href="#/work">See the Work</a>
+            <a class="btn ghost" href="#/writing">Read the Writing</a>
           </div>
           ${SITE.links.length ? `<p class="hero-links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</p>` : ''}
         </div>
@@ -175,33 +179,39 @@
       </section>
       ${SITE.banner ? `<div class="banner"><img src="${esc(SITE.banner)}" alt="${esc(SITE.bannerAlt || '')}"></div>` : ''}
       ${trackTiles()}
-      ${Object.keys(OR).length ? `<section><div class="sechead"><h2>Where I work</h2></div><div class="orgs">${Object.keys(OR).map(orgPanel).join('')}</div></section>` : ''}
-      <section><div class="sechead"><h2>Latest work</h2><a href="#/archive">Everything →</a></div><div class="grid">${latest.map(card).join('')}</div></section>
+      ${Object.keys(OR).length ? `<section><div class="sechead"><h2>Where I Work</h2></div><div class="orgs">${Object.keys(OR).map(orgPanel).join('')}</div></section>` : ''}
+      <section><div class="sechead"><h2>Latest Writing</h2><a href="#/writing">All writing →</a></div>${titleList(latest)}</section>
       <section><div class="sechead"><h2>Explore</h2></div><div class="sections">${[
-        ['#/writing', 'Writing', 'Essays, policy papers, research and class work, in one place.'],
-        ['#/experiences', 'Experiences & work', TYPES.experiences.intro],
-        ['#/work', 'Work', 'Fletcher, NuclearSpring and Soka, each with its own page.'],
-        ['#/media', 'Media', TYPES.media.intro],
-        ['#/art', 'Art & photography', TYPES.art.intro],
-        ['#/photos', 'Photo albums', TYPES.photos.intro],
-      ].map(([h, l, d]) => `<a class="secard" href="${h}"><strong>${l}</strong><span class="desc">${esc(d)}</span></a>`).join('')}
+        ['#/work', 'Work'], ['#/track/conflict', 'Conflict Research'], ['#/track/nuclear', 'Nuclear Policy'],
+        ['#/art', 'Art'], ['#/photos', 'Photo Archive'], ['#/archive', 'Full Archive'],
+      ].map(([h, l]) => `<a class="secard" href="${h}"><strong>${l}</strong><span class="go">→</span></a>`).join('')}
       </div></section>
       ${SITE.footArt ? `<div class="banner foot-banner"><img src="${esc(SITE.footArt)}" alt="Kinkaku-ji, Kyoto. Photo by Gabriel Boldizsar." loading="lazy"></div>` : ''}`;
   }
 
-  /* ---------- lists ---------- */
-  function list(type) {
-    const t = TYPES[type], items = entries.filter((e) => e.type === type);
-    let body;
-    if (!items.length) body = '<p class="empty">Nothing here yet.</p>';
-    else if (type === 'photos') body = albums(items);
-    else if (type === 'art') {
-      const pieces = items.filter((e) => e.kind !== 'lens'), lens = items.filter((e) => e.kind === 'lens');
-      body = `${pieces.length ? `<section><div class="sechead"><h2>Collage</h2></div>${gallery(pieces)}</section>` : ''}
-        ${lens.length ? `<section><div class="sechead"><h2>Photography</h2></div>${gallery(lens)}</section>` : ''}`;
-    } else body = `<div class="grid">${items.map(card).join('')}</div>`;
-    return `<header class="pagehead"><h1>${t.label}</h1><p>${esc(t.intro)}</p></header><div class="page-body">${body}</div>`;
+  /* ---------- pages ---------- */
+  const head = (title, sub, eyebrow) => `<header class="pagehead">${eyebrow ? `<p class="eyebrow">${esc(eyebrow)}</p>` : ''}<h1>${esc(title)}</h1>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`;
+
+  function workPage() {
+    document.title = 'Work — ' + SITE.name;
+    const hub = (h, img, logo, kicker, title) => `<a class="card${img ? ' has-img' : ''}" href="${h}">${img ? `<img class="card-img${logo ? ' logo' : ''}" src="${esc(img)}" alt="" loading="lazy">` : ''}<p class="kicker">${esc(kicker)}</p><h3>${esc(title)}</h3></a>`;
+    const orgs = Object.keys(OR).map((k) => hub(`#/org/${k}`, OR[k].image, OR[k].logo, OR[k].period, OR[k].name)).join('');
+    const firstArt = entries.find((e) => e.type === 'art' && e.kind !== 'lens');
+    return head('Work', 'Where I work and study, and everything that comes out of it.') + `<div class="page-body">
+      <section class="part"><div class="sechead"><h2>Organizations</h2></div><div class="grid">${orgs}</div></section>
+      <section class="part"><div class="sechead"><h2>More</h2></div><div class="grid">
+        ${hub('#/writing', '', false, 'All of it, by type', 'Writing')}
+        ${hub('#/art', firstArt ? firstArt.image : '', false, 'Collage & photography', 'Art')}
+        ${hub('#/certificates', '', false, 'Training & honors', 'Certificates')}
+        ${hub('#/languages', '', false, 'Five languages', 'Languages')}
+      </div></section></div>`;
   }
+
+  function listPage(title, sub, rows) {
+    return head(title, sub) + `<div class="page-body"><ul class="cv">${rows.map((r) => `<li><span class="cv-t">${esc(r[0])}</span><span class="cv-m">${esc(r[1])}</span></li>`).join('')}</ul></div>`;
+  }
+  const certificatesPage = () => { document.title = 'Certificates — ' + SITE.name; return listPage('Certificates', '', [...(SITE.certificates || []).map((c) => [c.name, `${c.by} · ${c.date}`])]) + ((SITE.honors || []).length ? `<div class="page-body"><div class="sechead"><h2>Honors</h2></div><ul class="cv">${SITE.honors.map((c) => `<li><span class="cv-t">${esc(c.name)}</span><span class="cv-m">${esc(c.by + ' · ' + c.date)}</span></li>`).join('')}</ul></div>` : ''); };
+  const languagesPage = () => { document.title = 'Languages — ' + SITE.name; return listPage('Languages', '', (SITE.languages || []).map((l) => [l.name, l.level])); };
 
   function writingPage() {
     document.title = 'Writing — ' + SITE.name;
@@ -211,57 +221,28 @@
         document.querySelectorAll('#wgrid .card').forEach((c) => { c.style.display = b.dataset.k === 'all' || c.dataset.t === b.dataset.k ? '' : 'none'; });
       }));
     });
-    const list = writingList();
-    return `<header class="pagehead"><h1>Writing</h1><p>Essays, policy papers, research and class work, newest first, with my senior capstone at the top. Each piece is labeled with what it is.</p></header>
-      <div class="filters"><div class="chips wchips">${[['all', 'All'], ['writing', 'Essays & analysis'], ['research', 'Research'], ['papers', 'Class papers']].map(([k, l], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${l}</button>`).join('')}</div></div>
-      <div class="page-body"><div class="grid" id="wgrid">${list.map((e) => card(e).replace('<a class="card', `<a data-t="${e.type}" class="card`)).join('')}</div></div>`;
+    const all = works.filter(isWriting);
+    const main = pinFirst(all.filter((e) => !e.archived)), older = all.filter((e) => e.archived);
+    return head('Writing', 'Newest first. My senior capstone is pinned at the top.') + `
+      <div class="filters"><div class="chips wchips">${[['all', 'All'], ['writing', 'Essays'], ['research', 'Research'], ['papers', 'Papers & memos']].map(([k, l], i) => `<button class="chip${i ? '' : ' on'}" data-k="${k}">${l}</button>`).join('')}</div></div>
+      <div class="page-body"><div class="grid" id="wgrid">${main.map(card).join('')}</div>
+      ${older.length ? `<details class="album older"><summary><span>Earlier Coursework</span><span class="count">${older.length}</span></summary>${titleList(older)}</details>` : ''}</div>`;
   }
 
-  function workPage() {
-    document.title = 'Work — ' + SITE.name;
-    return `<header class="pagehead"><h1>Work</h1><p>Where I work and study. Each has its own page with the roles, writing, media and photo albums from it.</p></header>
-      <div class="page-body"><div class="grid">${Object.keys(OR).map((k) => { const o = OR[k]; return `<a class="card${o.image ? ' has-img' : ''}" href="#/org/${k}">${o.image ? `<img class="card-img${o.logo ? ' logo' : ''}" src="${esc(o.image)}" alt="${o.logo ? esc(o.name) + ' logo' : ''}" loading="lazy">` : ''}<p class="kicker">${esc(o.period)}</p><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p></a>`; }).join('')}</div></div>`;
-  }
-
-  function grouped(items) {
-    const blocks = [
-      ['Writing', items.filter(isWriting).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0))],
-      ['Experiences & work', items.filter((e) => e.type === 'experiences')],
-      ['Media', items.filter((e) => e.type === 'media')],
-      ['Art', items.filter((e) => e.type === 'art')],
-    ].filter(([, l]) => l.length);
-    return blocks.map(([label, list]) => `<section><div class="sechead"><h2>${label}</h2></div><div class="grid">${list.map(card).join('')}</div></section>`).join('');
-  }
-
-  function groupedOld(items) {
-    return Object.keys(TYPES).filter((ty) => ty !== 'photos' && items.some((e) => e.type === ty)).map((ty) =>
-      `<section><div class="sechead"><h2>${TYPES[ty].label}</h2></div><div class="grid">${items.filter((e) => e.type === ty).map(card).join('')}</div></section>`).join('');
+  function artPage() {
+    document.title = 'Art — ' + SITE.name;
+    const items = entries.filter((e) => e.type === 'art');
+    const pieces = items.filter((e) => e.kind !== 'lens'), lens = items.filter((e) => e.kind === 'lens');
+    return head('Art', 'Collage for peace, and photographs through my own lens.') + `<div class="page-body">
+      ${pieces.length ? `<section class="part"><div class="sechead"><h2>Collage</h2></div>${gallery(pieces)}</section>` : ''}
+      ${lens.length ? `<section class="part"><div class="sechead"><h2>Photography</h2></div>${gallery(lens)}</section>` : ''}</div>`;
   }
 
   function trackPage(k) {
     const t = TR[k];
     if (!t) return notFound();
     document.title = t.label + ' — ' + SITE.name;
-    const others = Object.keys(TR).filter((x) => x !== k).map((x) => `<a href="#/track/${x}">${esc(TR[x].label)}</a>`).join(' · ');
-    const items = inTrack(k);
-    const pk = Object.keys(t.picks || {});
-    const orgKeys = Object.keys(OR).filter((o) => items.some((e) => e.org === o)).sort((x, y) => (pk.includes(x) ? pk.indexOf(x) : 99) - (pk.includes(y) ? pk.indexOf(y) : 99));
-    const section = (title, sub, link, linkLabel, list) => `<details class="tsec" open>
-        <summary><span class="tsec-name">${esc(title)}</span>${sub ? `<span class="org-role">${esc(sub)}</span>` : ''}</summary>
-        <div class="grid${list.length === 4 ? ' four' : ''}">${list.map(card).join('')}</div>
-        ${link ? `<p class="see-all"><a class="go" href="${link}">${esc(linkLabel)} →</a></p>` : ''}
-      </details>`;
-    const orgSecs = orgKeys.map((o) => {
-      const all = items.filter((e) => e.org === o);
-      const ids = (t.picks && t.picks[o]) || [];
-      const picked = ids.map(byId).filter(Boolean);
-      const list = picked.length ? picked : all;
-      const short = OR[o].short || OR[o].name;
-      return section(OR[o].name, `${OR[o].role} · ${OR[o].period}`, `#/org/${o}`, `See all of my ${short} work, links and photo albums`, list);
-    }).join('');
-    const loose = items.filter((e) => !e.org || !OR[e.org]);
-    return `<header class="pagehead"><p class="eyebrow">Peacebuilding</p><h1>${esc(t.label)}</h1><p>${esc(t.intro)}</p></header>
-      <div class="page-body">${orgSecs}${loose.length ? section('Independent work & other', '', '', '', loose) : ''}<p class="also">Also: ${others}</p></div>`;
+    return head(t.label, t.intro, 'Peacebuilding') + `<div class="page-body">${breakdown(inTrack(k))}</div>`;
   }
 
   function orgPage(k) {
@@ -269,26 +250,39 @@
     if (!o) return notFound();
     document.title = o.name + ' — ' + SITE.name;
     const items = inOrg(k), pics = items.filter((e) => e.type === 'photos');
+    const older = items.filter((e) => e.archived);
     return `<header class="pagehead"><p class="eyebrow">${esc(o.role)} · ${esc(o.period)}</p><h1>${esc(o.name)}</h1><p>${esc(o.summary)}</p>${linksHtml(o.links)}</header>
       <div class="page-body">
         ${o.image ? `<figure class="org-hero${o.logo ? ' logo' : ''}"><img src="${esc(o.image)}" alt="${o.logo ? esc(o.name) + ' logo' : ''}"></figure>` : ''}
         ${o.courses ? `<section class="courses-sec">${courses(o).replace('<details class="sub">', '<details class="sub" open>')}</section>` : ''}
-        ${grouped(items)}
-        ${o.extras && o.extras.length ? `<section><div class="cards-pair">${o.extras.map((x) => `<img src="${esc(x.image)}" alt="${esc(x.caption)}" loading="lazy">`).join('')}</div></section>` : ''}
-        ${pics.length ? `<section><div class="sechead"><h2>Photo albums</h2></div>${albums(pics)}</section>` : ''}
+        ${breakdown(items)}
+        ${older.length ? `<details class="album older"><summary><span>Earlier Coursework</span><span class="count">${older.length}</span></summary>${titleList(older)}</details>` : ''}
+        ${o.extras && o.extras.length ? `<section class="part"><div class="cards-pair">${o.extras.map((x) => `<img src="${esc(x.image)}" alt="${esc(x.caption)}" loading="lazy">`).join('')}</div></section>` : ''}
+        ${pics.length ? `<section class="part"><div class="sechead"><h2>Photo Archive</h2></div>${albums(pics)}</section>` : ''}
       </div>`;
   }
 
+  function photosPage() {
+    document.title = 'Photo Archive — ' + SITE.name;
+    return head('Photo Archive', 'Event by event. Open an album to see it.') + `<div class="page-body">${albums(photos.filter((e) => e.kind !== 'lens'))}</div>`;
+  }
+
+  /* ---------- full archive ---------- */
+  const section = (e) => isWriting(e) ? 'Writing' : isWork(e) ? 'Work' : isInvolvement(e) ? 'Involvement' : TYPES[e.type].label;
+  const fits = (e) => [tracksOf(e).filter((k) => k !== 'org' && TR[k]).map((k) => TR[k].nav).join(' & '), orgShort(e), e.archived ? 'Earlier coursework' : ''].filter(Boolean).join(' · ');
+
   function row(e) {
-    return `<li><span class="rdate">${fmtDate(e.date)}</span><span class="rtype">${esc(kindOf(e))}</span><span class="rtitle"><a href="${esc(href(e))}"${extAttrs(e)}>${esc(e.title)}${isExt(e) ? ' ↗' : ''}</a>${e.where ? `<em> — ${esc(e.where)}</em>` : ''}</span></li>`;
+    return `<li><span class="rdate">${fmtDate(e.date)}</span><span class="rtype">${esc(kindOf(e))}</span><span class="rtitle"><a href="${esc(href(e))}"${extAttrs(e)}>${esc(e.title)}${isExt(e) ? ' ↗' : ''}</a><em>${esc(section(e) + (fits(e) ? ' · ' + fits(e) : ''))}</em></span></li>`;
   }
 
   function archive() {
     setTimeout(bindArchive);
-    return `<header class="pagehead"><h1>Archive</h1><p>Everything in one place. Search, or filter by kind.</p></header>
+    document.title = 'Full Archive — ' + SITE.name;
+    return head('Full Archive', 'Everything on the site by year. Each line says where it sits: its section (Work, Writing or Involvement), its track (Conflict Research or Nuclear Policy) and the organization it came from.') + `
       <div class="filters">
-        <input id="q" type="search" placeholder="Search titles, places, topics…" aria-label="Search the archive">
-        <div class="chips">${[['all', 'All'], ['w', 'Writing'], ['experiences', 'Experiences & work'], ['media', 'Media'], ['art', 'Art']].map(([k, l]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>
+        <input id="q" type="search" placeholder="Search titles and places…" aria-label="Search the archive">
+        <div class="chips">${[['all', 'All'], ['Work', 'Work'], ['Writing', 'Writing'], ['Involvement', 'Involvement'], ['Art', 'Art'], ['older', 'Earlier coursework']].map(([k, l]) => `<button class="chip${k === 'all' ? ' on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>
+        <p class="arch-photos"><a href="#/photos">Looking for photos? Open the Photo Archive →</a></p>
       </div>
       <div id="results" class="page-body"></div>`;
   }
@@ -299,7 +293,8 @@
     if (!q) return;
     const draw = () => {
       const term = q.value.trim().toLowerCase();
-      const items = entries.filter((e) => e.type !== 'photos' && e.kind !== 'lens' && (kind === 'all' || e.type === kind || (kind === 'w' && isWriting(e))) &&
+      const items = entries.filter((e) => e.type !== 'photos' && e.kind !== 'lens' &&
+        (kind === 'all' || (kind === 'older' ? e.archived : section(e) === kind)) &&
         (!term || [e.title, e.summary, e.where, (e.tags || []).join(' ')].join(' ').toLowerCase().includes(term)));
       if (!items.length) { res.innerHTML = '<p class="empty">No matches.</p>'; return; }
       const years = {};
@@ -308,9 +303,9 @@
       res.innerHTML = order.map((y) => `<div class="year"><h2>${y}</h2><ul class="rows">${years[y].map(row).join('')}</ul></div>`).join('');
     };
     q.addEventListener('input', draw);
-    document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.filters .chip').forEach((b) => b.addEventListener('click', () => {
       kind = b.dataset.k;
-      document.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b));
+      document.querySelectorAll('.filters .chip').forEach((x) => x.classList.toggle('on', x === b));
       draw();
     }));
     draw();
@@ -326,25 +321,25 @@
   function read(id) {
     const e = byId(id);
     if (!e) return notFound();
-    const t = TYPES[e.type];
     document.title = e.title + ' — ' + SITE.name;
     const org = e.org && OR[e.org] ? `<a href="#/org/${e.org}">${esc(OR[e.org].short || OR[e.org].name)}</a>` : '';
     const isW = isWriting(e) && e.body;
     const album = albumOf(e.id);
+    const back = isWriting(e) ? ['writing', 'Writing'] : e.type === 'art' ? ['art', 'Art'] : tracksOf(e)[0] && TR[tracksOf(e)[0]] ? ['track/' + tracksOf(e)[0], TR[tracksOf(e)[0]].nav] : ['archive', 'Archive'];
     return `<article class="article">
-      <a class="back" href="#/${isWriting(e) ? 'writing' : e.type}">← ${isWriting(e) ? 'Writing' : t.label}</a>
+      <a class="back" href="#/${back[0]}">← ${esc(back[1])}</a>
       <p class="kicker">${esc(kindOf(e))}${e.where ? ' · ' + esc(e.where) : ''}</p>
       <h1>${esc(e.title)}</h1>
+      <p class="byline">${isW ? `By ${esc(SITE.name)} · ` : ''}${when(e)}${readTime(e.body)}${org ? ' · ' + org : ''}</p>
       ${e.summary && e.body ? `<p class="dek">${esc(e.summary)}</p>` : ''}
       ${e.note ? `<p class="papernote">${inline(e.note)}</p>` : ''}
-      <p class="byline">${isW ? `By ${esc(SITE.name)} · ` : ''}${when(e)}${e.updated ? ' · Updated ' + fmtDate(e.updated) : ''}${readTime(e.body)}${org ? ' · ' + org : ''}</p>
       ${e.image && !(e.body || '').includes(e.image) ? `<img class="read-img" src="${esc(e.image)}" alt="">` : ''}
       <div class="prose">${e.body ? md(e.body) : `<p>${esc(e.summary || '')}</p>`}</div>
       ${e.sources && e.sources.length ? `<div class="sources"><h2>Sources</h2><ol>${e.sources.map((s, i) => `<li id="ref-${i + 1}">${inline(s)}</li>`).join('')}</ol></div>` : ''}
       ${e.link ? `<p class="also"><a href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.linkLabel || 'Also published here')} ↗</a></p>` : ''}
       ${isW ? `<aside class="note">${esc(SITE.independenceNote)}</aside>${subscribeBox()}` : ''}
     </article>
-    ${album.length ? `<section class="read-album"><div class="sechead"><h2>Photos</h2></div>${gallery(album)}</section>` : ''}`;
+    ${album.length ? `<section class="read-album"><div class="sechead"><h2>Photos</h2></div>${gallery(pinFirst(album))}</section>` : ''}`;
   }
 
   function about() {
@@ -359,7 +354,7 @@
     </article>`;
   }
 
-  const notFound = () => `<header class="pagehead"><h1>Not found</h1><p><a href="#/">Back home</a></p></header>`;
+  const notFound = () => head('Not found', '') + '<p class="page-body"><a href="#/">Back home</a></p>';
 
   function route() {
     const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
@@ -368,8 +363,12 @@
     if (!a) html = home();
     else if (WRITING.includes(a)) html = writingPage();
     else if (a === 'work') html = workPage();
-    else if (TYPES[a]) { html = list(a); document.title = TYPES[a].label + ' — ' + SITE.name; }
-    else if (a === 'archive') { html = archive(); document.title = 'Archive — ' + SITE.name; }
+    else if (a === 'certificates') html = certificatesPage();
+    else if (a === 'languages') html = languagesPage();
+    else if (a === 'art') html = artPage();
+    else if (a === 'photos') html = photosPage();
+    else if (a === 'experiences' || a === 'media') html = archive();
+    else if (a === 'archive') html = archive();
     else if (a === 'track') html = trackPage(b);
     else if (a === 'org') html = orgPage(b);
     else if (a === 'read') html = read(decodeURIComponent(b || ''));
@@ -377,11 +376,11 @@
     else html = notFound();
     app.innerHTML = html;
     window.scrollTo(0, 0);
-    let current = '#/' + (a || '');
-    if (WRITING.includes(a)) current = '#/writing';
-    if (a === 'org') current = '#/work';
-    if (a === 'read') { const e = byId(b) || {}; current = isWriting(e) ? '#/writing' : '#/' + e.type; }
-    document.querySelectorAll('.nav a').forEach((n) => n.classList.toggle('active', n.getAttribute('href') === current));
+    let current = '#/' + (a || '') + (a === 'track' ? '/' + b : '');
+    if (WRITING.includes(a) || ['org', 'certificates', 'languages', 'art'].includes(a)) current = '#/work';
+    if (a === 'photos') current = '#/archive';
+    if (a === 'read') { const e = byId(b) || {}; const tr = tracksOf(e).find((k) => k !== 'org'); current = isWriting(e) || e.type === 'art' ? '#/work' : tr ? '#/track/' + tr : '#/archive'; }
+    document.querySelectorAll('.nav > a, .nav-drop > a').forEach((n) => n.classList.toggle('active', n.getAttribute('href') === current));
   }
 
   app.addEventListener('click', (ev) => {
@@ -395,8 +394,8 @@
   });
 
   $('#brand').textContent = SITE.name;
-  $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(SITE.name)} · Independent &amp; self-published</span>
-    <span>${SITE.substackUrl ? `<a href="${esc(SITE.substackUrl)}" target="_blank" rel="noopener">Substack</a> · ` : ''}<a href="#/archive">Archive</a> · <a href="#/about">About</a></span>`;
+  $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
+    <span>${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')} · <a href="#/archive">Archive</a> · <a href="#/about">About</a></span>`;
   window.addEventListener('hashchange', route);
   route();
 })();
