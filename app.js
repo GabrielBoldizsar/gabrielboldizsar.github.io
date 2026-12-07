@@ -220,7 +220,7 @@
   function workPage() {
     document.title = 'Work — ' + SITE.name;
     return `<header class="pagehead"><h1>Work</h1><p>Where I work and study. Each has its own page with the roles, writing, media and photo albums from it.</p></header>
-      <div class="page-body"><div class="grid">${Object.keys(OR).map((k) => { const o = OR[k]; return `<a class="card${o.image ? ' has-img' : ''}" href="#/org/${k}">${o.image ? `<img class="card-img" src="${esc(o.image)}" alt="" loading="lazy">` : ''}<p class="kicker">${esc(o.period)}</p><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p></a>`; }).join('')}</div></div>`;
+      <div class="page-body"><div class="grid">${Object.keys(OR).map((k) => { const o = OR[k]; return `<a class="card${o.image ? ' has-img' : ''}" href="#/org/${k}">${o.image ? `<img class="card-img${o.logo ? ' logo' : ''}" src="${esc(o.image)}" alt="${o.logo ? esc(o.name) + ' logo' : ''}" loading="lazy">` : ''}<p class="kicker">${esc(o.period)}</p><h3>${esc(o.name)}</h3><p>${esc(o.role)}</p></a>`; }).join('')}</div></div>`;
   }
 
   function grouped(items) {
@@ -271,7 +271,7 @@
     const items = inOrg(k), pics = items.filter((e) => e.type === 'photos');
     return `<header class="pagehead"><p class="eyebrow">${esc(o.role)} · ${esc(o.period)}</p><h1>${esc(o.name)}</h1><p>${esc(o.summary)}</p>${linksHtml(o.links)}</header>
       <div class="page-body">
-        ${o.image ? `<figure class="org-hero"><img src="${esc(o.image)}" alt=""></figure>` : ''}
+        ${o.image ? `<figure class="org-hero${o.logo ? ' logo' : ''}"><img src="${esc(o.image)}" alt="${o.logo ? esc(o.name) + ' logo' : ''}"></figure>` : ''}
         ${o.courses ? `<section class="courses-sec">${courses(o).replace('<details class="sub">', '<details class="sub" open>')}</section>` : ''}
         ${grouped(items)}
         ${o.extras && o.extras.length ? `<section><div class="cards-pair">${o.extras.map((x) => `<img src="${esc(x.image)}" alt="${esc(x.caption)}" loading="lazy">`).join('')}</div></section>` : ''}

@@ -290,3 +290,6 @@ main{position:relative;isolation:isolate}
 @media(max-width:760px){.sections{grid-template-columns:1fr}}
 .foot-banner{margin:8px 0 56px}
 .foot-banner img{max-height:280px;object-position:center 35%}
+.card-img.logo{object-fit:contain;background:#fff;padding:18px 22px}
+.org-hero.logo{background:#fff;padding:36px 48px;max-width:760px}
+.org-hero.logo img{max-height:200px;width:100%;object-fit:contain}

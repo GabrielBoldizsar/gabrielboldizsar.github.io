@@ -128,6 +128,8 @@ const ORGS = {
   fletcher: {
     name: 'The Fletcher School, Tufts University',
     short: 'Fletcher',
+    image: 'photos/fletcher-logo.jpg',
+    logo: true,
     role: 'MAIA candidate · Graduate Legal Researcher · Praxis Staff Editor',
     period: '2026 – 2028',
     summary: 'Master of Arts in International Affairs, with fields in international legal studies and international security and a supplementary focus on human security.',
