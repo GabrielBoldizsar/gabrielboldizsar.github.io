@@ -408,6 +408,21 @@ Much remains unexplored. Logan calls for research on “the attitudes toward nuc
     ],
   },
   {
+    id: 'icj-memorial-mega-dam',
+    type: 'papers',
+    org: 'soka',
+    track: 'conflict',
+    label: 'ICJ memorial',
+    title: 'Case Concerning the Great Mega-Dam Project: Memorial for the Federal Republic of Upstream',
+    date: '2025-10',
+    where: 'International law coursework, Soka University of America',
+    summary: 'A written pleading before the International Court of Justice in a simulated dispute over a dam on a shared river. Drawing on the UN Watercourses Convention, the no-significant-harm principle, Gabčíkovo-Nagymaros, Pulp Mills and the ICJ’s 2025 climate change advisory opinion, it argues the upstream state’s case on equitable use, harm prevention and the duty to cooperate.',
+    tags: ['international-law', 'icj', 'transboundary-water'],
+    note: 'Co-written with Shreya Dhungana for a simulated case; Upstream and Downstream are fictional states. Posted as submitted, with permission.',
+    link: 'files/icj-memorial-mega-dam-boldizsar-dhungana.pdf',
+    linkLabel: 'Read the full memorial (PDF)',
+  },
+  {
     id: 'icc-memo-eastlandia-westlandia',
     type: 'papers',
     org: 'soka',
@@ -519,6 +534,8 @@ The paper traces how the gangs used to justify these removals, MS-13 and Tren de
   /* ================= RESEARCH ================= */
   {
     id: 'from-canvas-to-change',
+    link: 'files/capstone-from-canvas-to-change-boldizsar.pdf',
+    linkLabel: 'Read the full capstone (PDF, 59 pages)',
     pin: true,
     label: 'Senior capstone',
     org: 'soka',
@@ -530,7 +547,7 @@ The paper traces how the gangs used to justify these removals, MS-13 and Tren de
     summary: 'Interviews with five contemporary anti-nuclear artists, analyzed through affect theory, transnational advocacy networks and discourse analysis. The finding: art doesn’t produce policy directly; it builds the conditions under which policy becomes imaginable, desirable, or speakable.',
     tags: ['art', 'norm-diffusion', 'nuclear-disarmament', 'interviews'],
     track: 'nuclear',
-    note: 'Senior capstone for the B.A. in Liberal Arts (International Studies), Soka University of America, 2026. Mentor: Dr. Tetsushi Ogata.',
+    note: 'Senior capstone for the B.A. in Liberal Arts (International Studies), Soka University of America, 2026. Mentor: Dr. Tetsushi Ogata. The full text is posted with the interviewed artists’ permission.',
     body: `## Abstract
 This study examines how five contemporary anti-nuclear artists—Cara Despain, Kei Ito, Mallery Quetawki, Pedro Reyes, and Michael Wang—understand and operationalize their work as participation in nuclear discourse. The research asks: to what degree do contemporary anti-nuclear artists employ mechanisms of emotional mobilization, norm diffusion, and socio-political discourse that parallel mechanisms identified in historical activist art movements, and what does that parallel or its absence reveal about the role of art in nuclear abolition?
 
@@ -610,23 +627,15 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
     type: 'media',
     track: 'nuclear',
     title: 'Quoted in the Asahi Shimbun on the walk to the nuclear-armed states’ UN missions',
+    link: 'https://www.asahi.com/sp/articles/ASVCW2G3QVCWPITB00DM.html',
+    linkLabel: 'Read the article in the Asahi Shimbun (Japanese)',
     image: 'photos/revcon/asahi-shimbun.jpg',
     date: '2026-12-03',
     where: 'Asahi Shimbun',
     summary: 'During the TPNW Review Conference I joined a nonviolent walk to the UN missions of the nine nuclear-armed states. I was quoted on why the disarmament conversation belongs on the streets as well as inside the UN.',
     tags: ['press', 'tpnw'],
   },
-  {
-    id: 'turkish-journal-2026',
-    org: 'nuclearspring',
-    type: 'media',
-    track: 'nuclear',
-    title: 'Interviewed by The Turkish Journal at the TPNW Review Conference',
-    date: '2026-12-03',
-    where: 'The Turkish Journal',
-    summary: 'Interviewed during the treaty’s first Review Conference at UN Headquarters in New York.',
-    tags: ['press', 'interview', 'tpnw'],
-  },
+
 
 
   {
