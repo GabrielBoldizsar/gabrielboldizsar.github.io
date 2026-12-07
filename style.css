@@ -283,3 +283,10 @@ details.tsec:not([open])>summary::before{content:"▸"}
 .about-art{position:absolute;left:0;right:0;top:64px;height:520px;z-index:-1;background-size:cover;background-position:center 30%;opacity:.12;filter:grayscale(.3);
   -webkit-mask-image:linear-gradient(180deg,#000 10%,transparent 100%);mask-image:linear-gradient(180deg,#000 10%,transparent 100%)}
 main{position:relative;isolation:isolate}
+/* v5 */
+.hero-links a{color:var(--accent);font-weight:600}
+.hero-links a:hover{color:var(--ink)}
+.sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.sections{grid-template-columns:1fr}}
+.foot-banner{margin:8px 0 56px}
+.foot-banner img{max-height:280px;object-position:center 35%}

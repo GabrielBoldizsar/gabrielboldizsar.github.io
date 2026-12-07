@@ -6,19 +6,21 @@
 
 const SITE = {
   name: 'Gabriel Boldizsar',
-  role: 'Peacebuilding · Nuclear disarmament · Conflict prevention',
-  tagline: 'Writing, research, and a running record of the work.',
-  intro: 'I’m Gabriel Boldizsar, a graduate student at The Fletcher School at Tufts and Program Coordinator at NuclearSpring. This is where I keep my essays, research, class papers, and the programs and conversations I’ve been part of, on nuclear disarmament, international law, and atrocity prevention.',
+  role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament · Civil resistance',
+  tagline: 'Peacebuilding in practice, and the record of it.',
+  intro: 'I’m Gabriel Boldizsar, a program coordinator and researcher working across international law, conflict resolution, human and international security, and nuclear policy. I’m a graduate student at The Fletcher School at Tufts and Program Coordinator at NuclearSpring. Most of my work happens in the room: building coalitions, running international programs, facilitating debate and convening people across fields. This site keeps the record of that work, and the research and writing that come out of it.',
   portrait: 'photos/portrait.jpg',
   aboutPortrait: 'photos/portrait-2.jpg',
   banner: 'photos/banner-ocean.jpg',   // wide photo on the home page; swap for a collage any time
   bannerAlt: 'The Pacific at dusk. Photo by Gabriel Boldizsar.',
+  footArt: 'photos/lens/kinkakuji.jpg', // wide photograph at the bottom of the home page
   heroArt: 'photos/collage-nuclear.jpg', // faded artwork behind the top of the home page
   aboutArt: 'photos/collage-we-design.jpg', // faded artwork behind the top of the About page
   substackUrl: '', // paste your Substack address here once it exists, e.g. 'https://yourname.substack.com'
   email: '',       // a public contact email (optional)
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-boldizsar2004' },
+    { label: 'Instagram', url: 'https://www.instagram.com/boldizsaruu/' },
   ],
   independenceNote: 'All writing here is independent and self-published unless noted. Factual claims are sourced, pieces are dated, and any corrections are noted at the top of the piece.',
   about: `My work falls under one idea: peacebuilding, protecting human dignity in war and in peace. It runs along two tracks: **nuclear disarmament and advocacy**, and **conflict prevention and research**.
@@ -79,7 +81,7 @@ const TRACKS = {
     top: ['crsv-legal-researcher', 'cargo-southern-cone-migrants'],
     picks: {
       fletcher: ['crsv-legal-researcher', 'praxis-staff-editor', 'gaza-male-detainees-report', 'ukraine-reproductive-violence-memo', 'fletcher-drone-workshop'],
-      soka: ['cargo-southern-cone-migrants', 'gpanet', 'authoritarian-politics-cluster', 'sigs-prea'],
+      soka: ['cargo-southern-cone-migrants', 'nsc-legal-memo-eastlandia-westlandia', 'icc-memo-eastlandia-westlandia', 'gpanet'],
     },
   },
   nuclear: {
@@ -96,7 +98,7 @@ const TRACKS = {
     label: 'Organizational development',
     nav: 'Organizational development',
     intro: 'Programs, outreach, grants, brand and curricula at NuclearSpring, the Soka Institute for Global Solutions and Students for Nuclear Disarmament.',
-    top: ['peace-pole-art-tour', 'internship-pathway'],
+    top: ['peace-pole-art-tour', 'sigs-research-program-assistant'],
     picks: {
       nuclearspring: ['peace-pole-art-tour', 'nuclearspring-org-building', 'internship-pathway'],
       soka: ['sigs-research-program-assistant', 'nuclear-politics-evaluation', 'sigs-gce'],
@@ -354,6 +356,112 @@ None of these steps removes the long-term threat of nuclear war; this is not dis
     ],
   },
 
+  {
+    id: 'who-counts-who-decides-who-pays',
+    type: 'papers',
+    org: 'fletcher',
+    track: 'nuclear',
+    label: 'Response paper',
+    title: 'Who Counts, Who Decides, Who Pays: The Sociological Foundation of Nuclear Power',
+    date: '2026-12-02',
+    where: 'Nuclear Weapons: Technology, Strategy, and Policy (DHP P239), The Fletcher School',
+    summary: 'Race, gender, religion and class rarely cause nuclear outcomes on their own, but they build the terms in which those outcomes are decided: who produces nuclear knowledge, who counts as a legitimate nuclear actor, how power is measured, and who bears the harm.',
+    tags: ['nuclear-policy', 'sociology', 'tpnw'],
+    note: 'Response paper for Prof. David C. Logan’s course, December 2026. Posted as submitted.',
+    body: `Nuclear weapons are typically framed as a matter of “immediate national security,” measured by the size of an arsenal and its yield and power. The birth of a fireball is objective; the claim that a bomb “boosts status” is intersubjective, true only because states agree to treat it that way.[^1] Sociological factors such as race, gender, religion, and class rarely cause nuclear outcomes on their own. However, these factors do something more basic: they build the terms in which those outcomes are decided. They reveal who produces nuclear knowledge, who counts as a legitimate nuclear actor, how power itself has come to be perceived, and, underneath it all, who bears the harm. Treating them as secondary does not make strategy neutral; it hides assumptions strategy already carries. This paper traces how language and pride equate power with size, who bears the cost, and what a sociological lens adds to the discussion.
+
+## Language and Pride Turned “Bigger” into “Better”
+“Bigger is better” may seem like a normalized phrase, but such rhetoric has infiltrated strategic language, obscuring the humanitarian consequences of nuclear weapons development and use. Carol Cohn found defense intellectuals discussing “countervalue attacks” (strikes on an adversary’s cities and population), instead of naming what such attacks do: incinerate cities. Human death became “collateral damage,” and nuclear weapons offered “more bang for the buck,” all within a discourse where the word “peace” barely appears.[^2] In the same fashion, a sitting President goaded a competitor by boasting that his “nuclear button” was “much bigger & more powerful” than Kim Jong Un’s.[^3] Nina Tannenwald notes that constructivists would point to such “bellicose nuclear threats” as “normalizing nuclear weapons and raising the risks of nuclear war.”[^4] The pattern is not biological: Sagan and Valentino found women “no less (and in some cases more)” willing than men to support nuclear use.[^5] The discourse itself is masculinized, and everyone who enters it inherits that machismo. The vocabulary does more than describe; it demystifies nuclear war, making it manageable and even admirable.
+
+Religion and national pride can turn that discourse into identity. In 2023, Patriarch Kirill declared that Russia’s nuclear weapon was created “by ineffable divine providence.”[^6] Dmitry Adamsky shows clergy embedded across Russia’s nuclear forces and warns they are “less likely to constrain conflict,” though he cautions that the church’s influence is “more of correlation than of causality.”[^7] That caveat asks the wrong question: the church does not need to cause budget lines to make restraint read as sacrilege. Pakistan celebrates its 1998 tests every May 28 as Youm-i-Takbeer, “a shining emblem of national pride,” and treats those who developed the program, such as A.Q. Khan, as national heroes.[^8] In each case, pride in a uniquely annihilating weapon becomes inseparable from the nation.
+
+That pride carries into U.S. policy, where added oversight of presidential launch authority is treated as a liability. Brendan Green argues that adding any check on presidential launch authority would signal that Washington is “less able and willing” to use nuclear weapons and “might make a nuclear crisis more likely.” The result is a protocol in which a president may be pressed to “deliberate and decide” in six minutes or less.[^9] Arms control follows the same logic. Since New START expired in February 2026, “for the first time since 1972, there is no treaty-bound cap on strategic nuclear weapons.”[^10] No added time, no Congress, no limits: within this logic, hesitation reads as weakness, and military might increasingly becomes the predominant form of “authentic” power. This is “my button is bigger” internalized into policy.
+
+## The Costs Fall Furthest from the Decisions
+Race and class show which communities carry the cost of this definition of power. Elaine Scarry argues that the U.S. test-site selection “indicates a belief that people of color are expendable,” pointing to sixty-seven tests across the Marshall Islands.[^11] The pattern was not only American: France tested in Algeria and the Pacific, the Soviet Union at Semipalatinsk in Kazakhstan, and more than 500 abandoned uranium mines remain on Navajo Nation land in the United States.[^12] New Mexico’s Trinity downwinders became eligible for federal compensation only in 2025, eighty years after the first test.[^13] Class also governs who holds nuclear knowledge. Logan finds that the U.S. public is willing to support nuclear use while security elites are “significantly more reluctant,” a gap driven by “domain-specific knowledge,” not “simple demographic correlates.” That knowledge is not equally shared: the public “knows little about nuclear weapons.”[^14] Restraint sits with a narrow class, while the miners, downwinders, and islanders who bear the harm are furthest from where nuclear knowledge is produced, and even farther from where nuclear decisions are made.
+
+## What Sociology Adds, and What Remains Unexplored
+Strategic accounts centered on material capabilities would reply that states arm against real threats, and that Narang’s posture theory and Feaver’s civil-military and time-urgency variables explain nuclear behavior without sociology.[^15] These models, while useful, take “credibility” and “threat” as given. Sociological factors explain why credibility has come to mean speed and size, and why abandoning arms control reads as strength. They also show that power can be defined differently: the Treaty on the Prohibition of Nuclear Weapons (TPNW) recognizes the disproportionate impact of nuclear weapons on women, girls and Indigenous peoples, and requires gender-sensitive assistance to victims—giving voice to those who have endured the harm.[^16]
+
+Much remains unexplored. Logan calls for research on “the attitudes toward nuclear weapons of national security elites in other countries,”[^17] and Braut-Hegghammer urges scholars to “engage more with work by non-US scholars.”[^18] Comparative work could ask how religious and national identity shape command and control beyond Russia, and how affected communities’ knowledge might inform nuclear policy. Material threats matter. However, the way states speak about, compete with, and negotiate among nuclear powers has been shaped by race, gender, religion, and class. Leaving those factors out leaves the field’s picture of nuclear politics incomplete. As long as power is measured by the bigger button, the people who never chose that measure must accept that they will continue to pay for it.`,
+    sources: [
+      'David C. Logan, “Lecture 9: Sociological Dimension” (lecture, DHP P239 Nuclear Weapons: Technology, Strategy, and Policy, The Fletcher School, Tufts University, November 2026).',
+      'Carol Cohn, “Sex and Death in the Rational World of Defense Intellectuals,” *Signs* 12, no. 4 (1987): 691, 693, 708.',
+      'Donald J. Trump (@realDonaldTrump), “North Korean Leader Kim Jong Un just stated that the ‘Nuclear Button is on his desk at all times,’” X, January 2, 2018, [x.com](https://x.com/realDonaldTrump/status/948355557022420992).',
+      'Nina Tannenwald, “How Strong Is the Nuclear Taboo Today?,” *Washington Quarterly* 41, no. 3 (2018): 91.',
+      'Scott D. Sagan and Benjamin A. Valentino, “Revisiting Hiroshima in Iran: What Americans Really Think about Using Nuclear Weapons and Killing Noncombatants,” *International Security* 42, no. 1 (2017): 45.',
+      '“Patriarch Kirill Says Russia’s Nuclear Weapons Were Created by ‘Divine Providence’ under the Protection of Saint Seraphim of Sarov,” *Meduza*, October 18, 2023, [meduza.io](https://meduza.io/en/news/2023/10/18/patriarch-kirill-says-russia-s-nuclear-weapons-were-created-by-divine-providence-under-the-protection-of-saint-seraphim-of-sarov).',
+      'Dmitry Adamsky, *Russian Nuclear Orthodoxy: Religion, Politics, and Strategy* (Stanford, CA: Stanford University Press, 2019), 8–9.',
+      '“Youm-i-Takbeer Observed amid Marka-i-Haq Celebrations,” *Dawn*, May 29, 2025, [dawn.com](https://www.dawn.com/news/1913989); “Abdul Qadeer Khan: Nuclear Hero in Pakistan, Villain to the West,” *Al Jazeera*, October 10, 2021, [aljazeera.com](https://www.aljazeera.com/news/2021/10/10/abdul-qadeer-khan-nuclear-hero-in-pakistan-villain-to-the-west).',
+      'Brendan Rittenhouse Green, “The President and Nuclear Weapons Or: How I Learned to Stop Worrying and Love Trump Having the Bomb,” *War on the Rocks*, September 25, 2017, [warontherocks.com](https://warontherocks.com/the-president-and-nuclear-weapons-or-how-i-learned-to-stop-worrying-and-love-trump-having-the-bomb/); Bruce Blair, “Strengthening Checks on Presidential Nuclear Launch Authority,” *Arms Control Today*, [armscontrol.org](https://www.armscontrol.org/act/2018-01/features/strengthening-checks-presidential-nuclear-launch-authority).',
+      'Matt Korda et al., “The Aftermath: The Expiration of New START and What It Means for Us All,” Federation of American Scientists, February 5, 2026, [fas.org](https://fas.org/publication/the-expiration-of-new-start/).',
+      'Elaine Scarry, “The Racist Foundation of Nuclear Architecture,” *Boston Review*, August 5, 2020, [bostonreview.net](https://www.bostonreview.net/articles/racist-foundation-nuclear-architecture/).',
+      'Arms Control Association, “The Nuclear Testing Tally,” last reviewed October 2025, [armscontrol.org](https://www.armscontrol.org/factsheets/nuclear-testing-tally); U.S. Environmental Protection Agency, “Abandoned Mines Cleanup,” [epa.gov](https://www.epa.gov/navajo-nation-uranium-cleanup/aum-cleanup).',
+      '“Republican Spending Bill Revives Program for Radiation Victims,” *Arms Control Today*, July/August 2025, [armscontrol.org](https://www.armscontrol.org/act/2025-07/news/republican-spending-bill-revives-program-radiation-victims).',
+      'David C. Logan, “Elite-Public Gaps on Nuclear Weapons: The Roles of Salience and Knowledge,” *International Organization* 79, no. 3 (2025): 574–75, 578, 583.',
+      'Vipin Narang, *Nuclear Strategy in the Modern Era: Regional Powers and International Conflict* (Princeton, NJ: Princeton University Press, 2014), chap. 2; Peter D. Feaver, “Command and Control in Emerging Nuclear Nations,” *International Security* 17, no. 3 (1992/93): 178–82.',
+      'Treaty on the Prohibition of Nuclear Weapons, July 7, 2017, preamble and art. 6.',
+      'Logan, “Elite-Public Gaps,” 593.',
+      'Malfrid Braut-Hegghammer, “Proliferating Bias? American Political Science, Nuclear Weapons, and Global Security,” *Journal of Global Security Studies* 4, no. 3 (2019): 391.',
+    ],
+  },
+  {
+    id: 'icc-memo-eastlandia-westlandia',
+    type: 'papers',
+    org: 'soka',
+    track: 'conflict',
+    label: 'Legal memorandum',
+    title: 'Preliminary Assessment of Rome Statute Violations by Eastlandia and Westlandia',
+    date: '2024-12',
+    where: 'International law coursework, Soka University of America',
+    summary: 'A memo to the Office of the Prosecutor of the International Criminal Court on a simulated armed conflict. It identifies the most prosecutable charges, finding substantial grounds for the crime of aggression, war crimes and crimes against humanity by the occupying state, and lesser but serious war crimes by the other side.',
+    tags: ['international-criminal-law', 'icc', 'rome-statute'],
+    note: 'Written for a simulated case: Eastlandia and Westlandia are fictional states. Posted as submitted.',
+    link: 'files/icc-memo-eastlandia-westlandia-boldizsar.pdf',
+    linkLabel: 'Read the full memo (PDF)',
+  },
+  {
+    id: 'nsc-legal-memo-eastlandia-westlandia',
+    type: 'papers',
+    org: 'soka',
+    track: 'conflict',
+    label: 'Legal memorandum',
+    title: 'International Legal Assessment of the Eastlandia–Westlandia Conflict',
+    date: '2025-11-19',
+    where: 'International Law (INTS 422), Soka University of America',
+    summary: 'A memo to the U.S. National Security Council on whether a cross-border invasion and occupation can be justified as self-defense under Article 51 of the UN Charter, and what rights the occupied state and its resistance movement hold under international humanitarian law and ICJ case law.',
+    tags: ['international-law', 'use-of-force', 'ihl'],
+    note: 'Written for a simulated case: Eastlandia and Westlandia are fictional states. Posted as submitted.',
+    link: 'files/nsc-legal-memo-eastlandia-westlandia-boldizsar.pdf',
+    linkLabel: 'Read the full memo (PDF)',
+  },
+  {
+    id: 'olvidados-unforgotten-forgotten',
+    type: 'papers',
+    org: 'soka',
+    track: 'conflict',
+    label: 'Research paper',
+    title: 'The Unforgotten Forgotten: Olvidados and the Effects of a State-Centered Mimesis of Violence',
+    date: '2026-05-08',
+    where: 'Violence and Oppression in Latin America (INTS 404), Soka University of America',
+    summary: 'Reading Carlos Bolado’s film Olvidados as fieldwork, I argue that forgetting is itself a technology of state violence: the torturer’s self-justification, the legal closing-off of transitional justice and the stolen child all work to make atrocity forgettable, and the film shows societies that refuse to forget.',
+    tags: ['state-violence', 'transitional-justice', 'latin-america'],
+    note: 'Final paper (rewrite) for Prof. Sarah England’s course, May 2026. Posted as submitted. About 9,000 words.',
+    link: 'files/olvidados-boldizsar.pdf',
+    linkLabel: 'Read the full paper (PDF)',
+  },
+  {
+    id: 'minority-resistance-kurds-uyghurs',
+    type: 'papers',
+    org: 'soka',
+    track: 'conflict',
+    label: 'Research paper',
+    title: 'Exploring Minority Resistance in Authoritarian Regimes: The Kurds and the Uyghurs',
+    date: '2023-02-01',
+    where: 'Authoritarian Politics research cluster, Soka University of America',
+    summary: 'How have Kurds in Turkey and Uyghurs in China resisted, and how does an oppressive regime shape the forms that resistance takes? A comparison of cultural preservation, religious freedom and demands for autonomy under two authoritarian states.',
+    tags: ['civil-resistance', 'authoritarianism', 'minority-rights'],
+  },
   {
     id: 'cargo-southern-cone-migrants',
     label: 'Research paper',
@@ -872,14 +980,14 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   { id: 'ph-np-2024-hibakusha', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Nuclear Politics 2024 cohort, with a hibakusha survivor joining online', where: 'SIGS Nuclear Politics Program', date: '2024-06', image: 'photos/np-2024-hibakusha.jpg' },
   { id: 'ph-sigs-alumni', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Nuclear Politics alumni reunion call', where: 'Online', date: '2025-12', image: 'photos/sigs-alumni-call.jpg' },
   { id: 'ph-nobel-seminar', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Staffing a Nobel Seminar: Dialogues for Peace', where: 'Soka University of America', date: '2025', image: 'photos/nobel-seminar.jpg' },
-  { id: 'ph-sigs-welcome', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Welcoming visiting scholars to SIGS', where: 'Soka Institute for Global Solutions', date: '2025', image: 'photos/sigs-welcome.jpg' },
+  { id: 'ph-sigs-welcome', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Opening the first SIGS office, with advisor Dr. Andrea Bartoli. I was the first student hired to work there', where: 'Soka Institute for Global Solutions', date: '2025', image: 'photos/sigs-welcome.jpg' },
   { id: 'ph-turkiye-1', type: 'photos', org: 'soka', event: 'authoritarian-politics-cluster', title: 'Dialogue with the Consul General of Türkiye', where: 'Los Angeles', date: '2024', image: 'photos/turkiye-consulate-meeting.jpg' },
   { id: 'ph-turkiye-2', type: 'photos', org: 'soka', event: 'authoritarian-politics-cluster', title: 'Research cluster at the Consulate General of Türkiye', where: 'Los Angeles', date: '2024', image: 'photos/turkiye-consulate-group.jpg' },
   { id: 'ph-namun-toronto', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'The Soka delegation in Toronto', where: 'NAMUN 2026', date: '2026-02-20', image: 'photos/namun-toronto.jpg' },
   { id: 'ph-namun-award', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Celebrating a teammate’s award', where: 'NAMUN 2026, Toronto', date: '2026-02-21', image: 'photos/namun-award.jpg' },
   { id: 'ph-barmun', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Soka delegation', where: 'BARMUN XVIII, Boston University', date: '2025-11', image: 'photos/barmun-2025.jpg' },
   { id: 'ph-lamun', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Representing New Zealand', where: 'LAMUN XX, UCLA', date: '2025-04-12', image: 'photos/lamun-2025.jpg' },
-  { id: 'ph-lamun-group', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'With the Soka delegation', where: 'LAMUN XX, UCLA', date: '2025-04-12', image: 'photos/lamun-group.jpg' },
+  { id: 'ph-lamun-group', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'With fellow delegates', where: 'LAMUN XX, UCLA', date: '2025-04-12', image: 'photos/lamun-group.jpg' },
   { id: 'ph-suamunc', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Representing Argentina', where: 'SUAMUNC I, Soka University of America', date: '2025-03-29', image: 'photos/suamunc-2025.jpg' },
   { id: 'ph-japan-fireworks', type: 'photos', org: 'soka', event: 'study-abroad-japan', title: 'Summer fireworks', where: 'Japan', date: '2024-08', image: 'photos/japan-fireworks.jpg' },
   { id: 'lens-wisdom', type: 'art', kind: 'lens', title: 'Wisdom, Courage, Compassion', where: 'Soka University of America', image: 'photos/lens/soka-wisdom-sky.jpg' },
@@ -916,7 +1024,6 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   /* ================= ART ================= */
   { id: 'art-anti-nuclear-collage', type: 'art', title: 'Untitled (anti-nuclear collage)', where: 'Collage, mixed print media', date: '2026', image: 'photos/collage-nuclear.jpg', summary: 'Decades of anti-nuclear posters, protest photographs and Hiroshima appeals, cut and layered into one surface. Shown at “Art as a Catalyst for Nuclear Disarmament” at the TPNW Review Conference.' },
   { id: 'ph-portrait', type: 'photos', title: 'Portrait', date: '2026-08-20', image: 'photos/portrait-2.jpg' },
-  { id: 'ph-peace-pole', type: 'photos', event: 'peace-pole-art-tour', org: 'nuclearspring', title: 'With a Peace Pole', where: 'NuclearSpring', date: '2026-08-08', image: 'photos/peace-pole.jpg' },
   { id: 'ph-team', type: 'photos', event: 'peace-pole-art-tour', org: 'nuclearspring', title: 'The NuclearSpring team at a tour event', where: 'Peace Pole Art Tour', date: '2026-08-09', image: 'photos/team.jpg' },
   { id: 'ph-screening', type: 'photos', event: 'peace-pole-art-tour', org: 'nuclearspring', title: 'Screening and discussion', where: 'Peace Pole Art Tour', date: '2026-08-09', image: 'photos/screening.jpg' },
   { id: 'ph-revcon-exhibit', type: 'photos', event: 'tpnw-revcon-2026', org: 'nuclearspring', title: '“Art as a Catalyst for Nuclear Disarmament” at the UN', where: 'TPNW Review Conference, New York', date: '2026-12-01', image: 'photos/revcon-exhibit.jpg' },

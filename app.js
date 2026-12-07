@@ -124,7 +124,7 @@
       </div>`;
     };
     const two = keys.filter((k) => k !== 'org'), rest = keys.filter((k) => k === 'org');
-    return `<section><div class="sechead"><h2>Peacebuilding, in two tracks</h2></div>
+    return `<section><div class="sechead"><h2>Peacebuilding</h2></div>
       <div class="tracks">${two.map(tile).join('')}</div>
       ${rest.length ? `<p class="support-label">Underneath both: organizational development</p><div class="tracks tracks-support">${rest.map(tile).join('')}</div>` : ''}
     </section>`;
@@ -166,8 +166,8 @@
           <h1>${esc(SITE.tagline)}</h1>
           <p class="lede">${esc(SITE.intro)}</p>
           <div class="cta">
-            ${SITE.substackUrl ? `<a class="btn" href="${esc(SITE.substackUrl)}" target="_blank" rel="noopener">Subscribe on Substack</a>` : '<a class="btn" href="#/writing">Read the writing</a>'}
-            <a class="btn ghost" href="#/archive">Browse the archive</a>
+            ${SITE.substackUrl ? `<a class="btn" href="${esc(SITE.substackUrl)}" target="_blank" rel="noopener">Subscribe on Substack</a>` : '<a class="btn" href="#/work">See the work</a>'}
+            <a class="btn ghost" href="#/writing">Read the writing</a>
           </div>
           ${SITE.links.length ? `<p class="hero-links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</p>` : ''}
         </div>
@@ -185,7 +185,8 @@
         ['#/art', 'Art & photography', TYPES.art.intro],
         ['#/photos', 'Photo albums', TYPES.photos.intro],
       ].map(([h, l, d]) => `<a class="secard" href="${h}"><strong>${l}</strong><span class="desc">${esc(d)}</span></a>`).join('')}
-      </div></section>`;
+      </div></section>
+      ${SITE.footArt ? `<div class="banner foot-banner"><img src="${esc(SITE.footArt)}" alt="Kinkaku-ji, Kyoto. Photo by Gabriel Boldizsar." loading="lazy"></div>` : ''}`;
   }
 
   /* ---------- lists ---------- */
