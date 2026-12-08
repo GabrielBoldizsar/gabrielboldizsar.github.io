@@ -8,7 +8,7 @@ const SITE = {
   name: 'Gabriel Boldizsar',
   role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament',
   tagline: 'Peacebuilding In Practice',
-  intro: 'I’m Gabriel Boldizsar. I am currently earning my Master of Arts in International Affairs at The Fletcher School of Law and Diplomacy while working as Program Coordinator for NuclearSpring, a grassroots advocacy nonprofit focused on reigniting the conversation around nuclear politics. I spend my time building spaces for open dialogue: managing coalitions, running programs, and convening for peace.',
+  intro: 'I’m Gabriel Boldizsar. I am currently earning my Master of Arts in International Affairs at The Fletcher School of Law and Diplomacy while working as Program Coordinator for NuclearSpring, a grassroots advocacy nonprofit focused on reigniting the conversation around nuclear politics. Most days you’ll find me building spaces for open dialogue: managing coalitions, running programs, and bringing people together for peace.',
   portrait: 'photos/portrait.jpg',
   aboutPortrait: 'photos/portrait-2.jpg',
   banner: 'photos/banner-ocean.jpg',   // wide photo on the home page; swap for a collage any time
@@ -38,10 +38,10 @@ const SITE = {
   languages: [
     { name: 'English', level: 'Native' },
     { name: 'Spanish', level: 'Advanced · heritage speaker, California State Seal of Biliteracy' },
-    { name: 'Japanese', level: 'Intermediate–advanced · study in Kyoto and Osaka' },
+    { name: 'Japanese', level: 'Intermediate–advanced · 6 months of study in Kyoto and Osaka' },
     { name: 'French', level: 'Beginner' },
   ],
-  independenceNote: 'All writing here is independent and self-published unless noted. Factual claims are sourced, pieces are dated, and any corrections are noted at the top of the piece.',
+  independenceNote: 'All writing here is independent and self-published unless noted. Pieces are sourced and dated, and some may become outdated as events move on.',
   about: `My work falls under one idea: peacebuilding, protecting human dignity in war and in peace. It runs along two tracks: **nuclear disarmament and advocacy**, and **conflict prevention and research**.
 
 ## Where I come from
@@ -53,7 +53,7 @@ After that, my mom raised seven children on her own: my three siblings, me, and 
 
 I was the oldest of my generation, and even at 14 I felt expected, and obligated, to help fill the role my father had left open far too early. When I turned 16, the military stopped my survivor benefits, so I went to work, like generations of my family before me. I worked as a shift manager at Little Caesars, then as a barista trainer at Starbucks and at Target, often 35 to 40 hours a week through high school and into college. I was told college might just mean debt, so there wasn’t much room to imagine a career. I’ve been working ever since.
 
-Our neighborhood was one of the poorest in the region, but my mom got me into schools in more affluent areas, and the contrast made things visible. I found nonviolent resistance through the No Means No campaign and Black Lives Matter, and my conversations turned political. I started to see my family’s situation as a pattern, not bad luck. My mom’s side of the family is African American, and for generations they served in the military, worked odd jobs, or carried the mail. My dad was white. After he passed, I was seen and treated as a Black kid from a poor family, with everything that comes with that. I became the first in my family to go to college.
+Our neighborhood was one of the poorest in the region, but my mom got me into schools in more affluent areas, and the contrast made things visible. I found nonviolent resistance through the No Means No campaign and Black Lives Matter, and my conversations turned political. I started to see my family’s situation as a pattern, not bad luck. On both sides of my family, for generations, they served in the military, worked odd jobs, or carried the mail, and they supported my work every step of the way. After my father, who worked for the family, passed, we were forced to find new homes. With their love, I became the first in my family to go to college after high school.
 
 ![Elementary school graduation, class of 2016](photos/elementary-grad-2016.jpg)
 
@@ -62,7 +62,7 @@ Soka deepened what I’d started to see: inequality is built into institutions, 
 ## Where I am now
 I’m a candidate for the Master of Arts in International Affairs (MAIA) at The Fletcher School, Tufts University, with fields in international legal studies and international security and a supplementary focus on human security.
 
-I graduated **magna cum laude** from Soka University of America in May 2026 with a B.A. in Liberal Arts (International Studies). My senior capstone, *From Canvas to Change*, looked at how contemporary artists shape anti-nuclear awareness, norms and political discourse.
+I graduated **magna cum laude** from Soka University of America in May 2026 with a B.A. in Liberal Arts (International Studies). My senior capstone, *From Canvas to Change*, looked at how contemporary artists shape anti-nuclear awareness, norms and political discourse, an interest that grew out of learning how contemporary art shaped Korean cultural identity after the Korean War.
 
 ![Graduation day with my family, Soka University of America, May 2026](photos/graduation-family.jpg)
 
@@ -76,13 +76,13 @@ Before Fletcher, I spent four years as a research and program assistant at the S
 
 I’m also an artist. I make collage-based art for peace, and as Program Coordinator I help run NuclearSpring’s art campaign for disarmament. My capstone found that art makes political change imaginable before policy can follow, and that idea runs through all my work.
 
-I speak English, Spanish (heritage speaker) and Japanese, and I studied in Kyoto and Osaka.
+I speak English, Spanish (heritage speaker) and Japanese, and studied for six months at Kansai Gaidai University while living in Kyoto and Osaka.
 
 ## In memory
 This work is dedicated to my father, **Michael Boldizsar**, and to **Lucas Colombo** and **Katherine Fitzpatrick**. They made me the person I am today, and without them I would not be who I am. I miss them dearly. Each of them instilled in me a deep desire to fight for peace, and I carry them into everything here.
 
 ## How I write
-I write as an independent author. No outlet stands behind these pieces, so each one has to stand on its own: claims are sourced, pieces are dated, and when I get something wrong I say so at the top. Class papers are posted as submitted, with the course and date.`,
+I write as an independent author. No outlet stands behind these pieces, so each one stands on its own: claims are there to be examined and built upon, and some pieces may become outdated. Class papers are posted as submitted, with the course and date.`,
 };
 
 /* The two tracks of the work (plus the organizational side). Entries join a track with  track: 'nuclear'  (or a list). */
@@ -176,9 +176,9 @@ const ORGS = {
   soka: {
     name: 'Soka University of America & the Soka Institute for Global Solutions',
     short: 'Soka',
-    role: 'B.A. magna cum laude · Research & Program Assistant · Advising collaborator',
+    role: 'B.A. magna cum laude · Research & Program Assistant',
     period: '2022 – 2026',
-    summary: 'Four years as a paid research and program assistant at the Soka Institute for Global Solutions (SIGS), running international programs on nuclear politics, reconciliation and global citizenship education, and now an advising collaborator with its Nuclear Abolitions Working Group. At Soka University of America I earned my B.A. in International Studies, founded Students for Nuclear Disarmament, and served on Model UN leadership.',
+    summary: 'Four years as a paid research and program assistant at the Soka Institute for Global Solutions (SIGS), running international programs on nuclear politics, reconciliation and global citizenship education. At Soka University of America I earned my B.A. in International Studies, founded Students for Nuclear Disarmament, and served on Model UN leadership.',
     links: [
       { label: 'SIGS on Instagram', url: 'https://www.instagram.com/sigs_sua/' },
       { label: 'SND on Instagram', url: 'https://www.instagram.com/snd_sua/' },
@@ -446,7 +446,7 @@ Much remains unexplored. Logan calls for research on “the attitudes toward nuc
     track: 'conflict',
     label: 'Legal memorandum',
     title: 'Preliminary Assessment of Rome Statute Violations by Eastlandia and Westlandia',
-    date: '2024-12',
+    date: '2025',
     where: 'International law coursework, Soka University of America',
     summary: 'A memo to the Office of the Prosecutor of the International Criminal Court on a simulated armed conflict. It identifies the most prosecutable charges, finding substantial grounds for the crime of aggression, war crimes and crimes against humanity by the occupying state, and lesser but serious war crimes by the other side.',
     tags: ['international-criminal-law', 'icc', 'rome-statute'],
@@ -840,7 +840,9 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
     title: 'Civil Society Observer, First Review Conference of the TPNW',
     date: '2026-11-30',
     where: 'UN Headquarters, New York',
-    summary: 'Civil society observer for NuclearSpring. I pitched “Art as a Catalyst for Nuclear Disarmament” to the Nuclear Age Peace Foundation (approved by ICAN), then set up and staffed the co-sponsored exhibition, including our Peace Pole installation. It opened with a December 1 reception co-hosted with Thailand. I also attended the plenary, 15 side events and the first Youth Review Conference, and joined a walk to the missions of the nine nuclear-armed states.',
+    summary: 'Civil society observer for NuclearSpring. I pitched “Art as a Catalyst for Nuclear Disarmament” to the Nuclear Age Peace Foundation (approved by ICAN), then set up and staffed the co-sponsored exhibition, including our Peace Pole installation. The exhibition, organized with the Nuclear Age Peace Foundation, was sponsored by the Embassy of Thailand. I attended the plenary, 15 side events and the first Youth Review Conference, and joined a walk to the missions of the nine nuclear-armed states.',
+    body: `## In session
+During a formal session, I asked why international humanitarian law and other frameworks still place no clear restriction on the use of nuclear weapons; whether we must look to other sources, or propose a new framework in international human rights or humanitarian law that addresses harms beyond the explosion itself, such as fire and radioactivity; and what role the TPNW can play in that process, now or as a transitional framework.`,
     tags: ['tpnw', 'united-nations', 'exhibition'],
     image: 'photos/revcon/speaking-formal-session.jpg',
   },
@@ -1018,7 +1020,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     title: 'Research & Program Assistant, Soka Institute for Global Solutions',
     date: '2022-09',
     where: 'Aliso Viejo, CA',
-    summary: 'Four paid years running international programs end to end, from outreach and logistics to facilitation, documentation and media: conferences of 80+ participants from 10+ countries, with partners including ICAN, CNS, Harvard GSE, Sant’Egidio and Nihon Hidankyo. Now an advising collaborator with the SIGS Nuclear Abolitions Working Group.',
+    summary: 'Four paid years running international programs end to end, from outreach and logistics to facilitation, documentation and media: conferences of 80+ participants from 10+ countries, with partners including ICAN, CNS, Harvard GSE, Sant’Egidio and Nihon Hidankyo.',
     tags: ['conferences', 'research', 'sigs'],
   },
 
@@ -1034,7 +1036,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     title: 'Graduate Legal Researcher, UN Team of Experts on the Rule of Law and Sexual Violence in Conflict',
     date: '2026-10',
     where: 'The Fletcher School',
-    summary: 'Confidential legal research on conflict-related sexual violence, as part of a faculty-led team supporting the UN Team of Experts (Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict). The work itself is confidential, so I don’t share it here.',
+    summary: 'Confidential legal research on conflict-related sexual violence, as part of a faculty-led team supporting the UN Team of Experts (Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict). The work itself is confidential.',
     tags: ['crsv', 'international-law', 'united-nations'],
   },
   {
@@ -1112,7 +1114,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     title: 'Co-developer, Nuclear Disarmament Internship Pathway',
     date: '2026-08',
     where: 'NuclearSpring',
-    summary: 'A 240-hour, four-level program for high school interns, pairing a disarmament education core with six tracks: outreach, grants, media, art and design, events, and research. I designed the deliverables, the shadowing framework and the hours model for academic credit, and added realist and deterrence counter-arguments at advanced levels so interns engage the other side.',
+    summary: 'A 240-hour, four-level program for high school interns, pairing a disarmament education core with six tracks: outreach, grants, media, art and design, events, and research. I designed the deliverables, the shadowing framework and the hours model for academic credit, and added liberal, realist, constructivist, pragmatist and deterrence arguments at advanced levels so interns engage a variety of perspectives.',
     tags: ['curriculum', 'youth', 'nuclearspring'],
   },
   {
@@ -1125,7 +1127,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     title: 'Team, grants, brand and outreach at NuclearSpring',
     date: '2026-06',
     where: 'NuclearSpring',
-    summary: 'I mentor the Program Assistant and intern team with weekly one-on-ones, and run a 400+ record partner tracker (250+ people and organizations contacted). I co-wrote our Ploughshares Fund grant application, created the social media brand guidelines, partner deck and media guidelines from scratch, and wrote a 50+ item review for the website redesign.',
+    summary: 'I mentor the Program Assistant and intern team with weekly one-on-ones, and run a 400+ record partner tracker (250+ people and organizations contacted). I co-wrote our Ploughshares Fund grant application, created the social media brand guidelines, partner deck and media guidelines, and wrote a 50+ item review for the website redesign.',
     tags: ['grants', 'brand', 'team-leadership'],
   },
   {

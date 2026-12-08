@@ -233,7 +233,7 @@
     document.title = 'Art — ' + SITE.name;
     const items = entries.filter((e) => e.type === 'art');
     const pieces = items.filter((e) => e.kind !== 'lens'), lens = items.filter((e) => e.kind === 'lens');
-    return head('Art', 'Collage for peace, and photographs through my own lens.') + `<div class="page-body">
+    return head('Art', '') + `<div class="page-body">
       ${pieces.length ? `<section class="part"><div class="sechead"><h2>Collage</h2></div>${gallery(pieces)}</section>` : ''}
       ${lens.length ? `<section class="part"><div class="sechead"><h2>Photography</h2></div>${gallery(lens)}</section>` : ''}</div>`;
   }
