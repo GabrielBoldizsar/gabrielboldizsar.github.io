@@ -8,7 +8,7 @@ const SITE = {
   name: 'Gabriel Boldizsar',
   role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament',
   tagline: 'Peacebuilding In Practice',
-  intro: 'I’m Gabriel Boldizsar. I am currently earning my Master of Arts in International Affairs at The Fletcher School of Law and Diplomacy while working as Program Coordinator for NuclearSpring, a grassroots advocacy nonprofit focused on reigniting the conversation around nuclear politics. Most days you’ll find me building spaces for open dialogue: managing coalitions, running programs, and bringing people together for peace.',
+  intro: 'I’m Gabriel Boldizsar. I am currently earning my Master of Arts in International Affairs at The Fletcher School of Law and Diplomacy while working as Program Coordinator for NuclearSpring, a grassroots advocacy nonprofit focused on reigniting the conversation around nuclear politics. Most of my work revolves around building spaces for open dialogue: managing coalitions, running programs, and bringing people together for peace.',
   portrait: 'photos/portrait.jpg',
   aboutPortrait: 'photos/portrait-2.jpg',
   banner: 'photos/banner-ocean.jpg',   // wide photo on the home page; swap for a collage any time
