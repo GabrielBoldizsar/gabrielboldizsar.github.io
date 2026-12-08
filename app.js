@@ -356,6 +356,22 @@
 
   const notFound = () => head('Not found', '') + '<p class="page-body"><a href="#/">Back home</a></p>';
 
+  /* Make the small · and – separators in labels and dates bolder and easier to see (not inside article text). */
+  function markSeparators(root) {
+    const skip = (n) => n.parentElement && n.parentElement.closest('.prose, .sources, .dek, .lede, .papernote, input, textarea, script, style');
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/[·–]/.test(n.nodeValue) && !skip(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach((n) => {
+      const frag = document.createDocumentFragment();
+      n.nodeValue.split(/([·–])/).forEach((part) => {
+        if (part === '·' || part === '–') { const sp = document.createElement('span'); sp.className = part === '·' ? 'sep dot' : 'sep dash'; sp.textContent = part; frag.appendChild(sp); }
+        else if (part) frag.appendChild(document.createTextNode(part));
+      });
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
   function route() {
     const [a, b] = location.hash.replace(/^#\/?/, '').split('/');
     document.title = SITE.name;
@@ -375,6 +391,7 @@
     else if (a === 'about') html = about();
     else html = notFound();
     app.innerHTML = html;
+    markSeparators(app);
     window.scrollTo(0, 0);
     let current = '#/' + (a || '') + (a === 'track' ? '/' + b : '');
     if (WRITING.includes(a) || ['org', 'certificates', 'languages', 'art'].includes(a)) current = '#/work';
