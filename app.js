@@ -203,7 +203,7 @@
         ${hub('#/writing', '', false, 'All of it, by type', 'Writing')}
         ${hub('#/art', firstArt ? firstArt.image : '', false, 'Collage & photography', 'Art')}
         ${hub('#/certificates', '', false, 'Training & honors', 'Certificates')}
-        ${hub('#/languages', '', false, 'Five languages', 'Languages')}
+        ${hub('#/languages', '', false, `${(SITE.languages || []).length} languages`, 'Languages')}
       </div></section></div>`;
   }
 
