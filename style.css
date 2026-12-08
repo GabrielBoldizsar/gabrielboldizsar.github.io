@@ -233,3 +233,18 @@ details.older{margin-top:36px}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .site-foot a{color:var(--silver);text-decoration:none}
 .site-foot a:hover{color:var(--accent)}
+/* v6 */
+.eyebrow{white-space:nowrap;font-size:12px;letter-spacing:.11em;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.eyebrow{white-space:normal}}
+.hero h1{max-width:none}
+.pagehead{max-width:none}
+.track-title{white-space:nowrap;font-size:clamp(22px,2.3vw,28px)}
+@media(max-width:700px){.track-title{white-space:normal}}
+.subsec{border-top:1px solid var(--line);padding:48px 0 8px}
+.subsec:first-of-type{border-top:0}
+.subsec-t{font:400 40px/1.1 var(--serif);margin:0 0 10px}
+.subsec-n{color:var(--muted);font-size:19px;max-width:70ch;margin:0 0 8px}
+.sub-hero{max-height:420px;margin-bottom:28px}
+.sub-hero img{max-height:420px;object-fit:cover}
+.org-hero img{max-height:560px;object-fit:cover;object-position:center 30%}
+.pagehead .eyebrow{white-space:normal}

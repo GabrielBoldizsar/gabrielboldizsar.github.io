@@ -7,8 +7,8 @@
 const SITE = {
   name: 'Gabriel Boldizsar',
   role: 'Peacebuilding · Conflict prevention · International law · Nuclear disarmament',
-  tagline: 'Peacebuilding in practice, and the record of it.',
-  intro: 'I’m Gabriel Boldizsar, a program coordinator and researcher in international law, conflict resolution, human and international security, and nuclear policy, at The Fletcher School and NuclearSpring. Most of my work happens in the room: building coalitions, running programs, convening debate. This is the record of it.',
+  tagline: 'Peacebuilding In Practice',
+  intro: 'I’m Gabriel Boldizsar. I am currently earning my Master of Arts in International Affairs at The Fletcher School of Law and Diplomacy while working as Program Coordinator for NuclearSpring, a grassroots advocacy nonprofit focused on reigniting the conversation around nuclear politics. I spend my time building spaces for open dialogue: managing coalitions, running programs, and convening for peace.',
   portrait: 'photos/portrait.jpg',
   aboutPortrait: 'photos/portrait-2.jpg',
   banner: 'photos/banner-ocean.jpg',   // wide photo on the home page; swap for a collage any time
@@ -38,9 +38,8 @@ const SITE = {
   languages: [
     { name: 'English', level: 'Native' },
     { name: 'Spanish', level: 'Advanced · heritage speaker, California State Seal of Biliteracy' },
-    { name: 'Japanese', level: 'Intermediate–advanced · JLPT N3 equivalent, study in Kyoto and Osaka' },
-    { name: 'Portuguese', level: 'Beginner' },
-    { name: 'Arabic', level: 'Beginner · auditing at The Fletcher School' },
+    { name: 'Japanese', level: 'Intermediate–advanced · study in Kyoto and Osaka' },
+    { name: 'French', level: 'Beginner' },
   ],
   independenceNote: 'All writing here is independent and self-published unless noted. Factual claims are sourced, pieces are dated, and any corrections are noted at the top of the piece.',
   about: `My work falls under one idea: peacebuilding, protecting human dignity in war and in peace. It runs along two tracks: **nuclear disarmament and advocacy**, and **conflict prevention and research**.
@@ -102,7 +101,7 @@ const TRACKS = {
     label: 'Nuclear Policy & Disarmament',
     nav: 'Nuclear Policy',
     intro: 'NuclearSpring, the Nuclear Age Peace Foundation, ICAN and the Hiroshima-ICAN Academy, the Soka Institute for Global Solutions and Students for Nuclear Disarmament.',
-    top: ['tpnw-revcon-2026', 'borrowed-stability'],
+    top: ['peace-pole-art-tour', 'sigs-nuclear-politics'],
     picks: {
       nuclearspring: ['tpnw-revcon-2026', 'nuclear-outrider-summit', 'hiroshima-81-napf', 'asahi-shimbun-2026'],
       soka: ['sigs-nuclear-politics', 'educating-for-peace-2025', 'issac-border-school'],
@@ -185,7 +184,11 @@ const ORGS = {
       { label: 'SND on Instagram', url: 'https://www.instagram.com/snd_sua/' },
       { label: 'Model UN on Instagram', url: 'https://www.instagram.com/modelun_sua/' },
     ],
-    image: 'photos/sigs-cohort.jpg',
+    image: 'photos/graduation-family.jpg',
+    subs: {
+      sigs: { name: 'Soka Institute for Global Solutions', period: '2022 – 2026', note: 'Research & Program Assistant for four years: the Nuclear Politics Program, Peace & Reconciliation in East Asia, and Global Citizenship Education.', image: 'photos/sigs-circle-bartoli.jpg' },
+      soka: { name: 'Soka University of America', period: '2022 – 2026', note: 'B.A. in International Studies, magna cum laude: essays and papers, events, and clubs including Model UN and Students for Nuclear Disarmament.' },
+    },
     strip: ['photos/np-npt-session.jpg', 'photos/ira-toki-2024.jpg', 'photos/prea-2025.jpg', 'photos/turkiye-consulate-meeting.jpg'],
   },
 };
@@ -740,6 +743,7 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
 
   {
     id: 'nuclear-politics-evaluation',
+    sub: 'sigs',
     org: 'soka',
     type: 'research',
     track: ['nuclear', 'org'],
@@ -827,16 +831,18 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
   /* ---- Nuclear disarmament & advocacy ---- */
   {
     id: 'tpnw-revcon-2026',
+    role: true,
+    rank: 3,
     org: 'nuclearspring',
     type: 'experiences',
     track: 'nuclear',
     featured: true,
-    title: 'First Review Conference of the Treaty on the Prohibition of Nuclear Weapons',
+    title: 'Civil Society Observer, First Review Conference of the TPNW',
     date: '2026-11-30',
     where: 'UN Headquarters, New York',
     summary: 'Civil society observer for NuclearSpring. I pitched “Art as a Catalyst for Nuclear Disarmament” to the Nuclear Age Peace Foundation (approved by ICAN), then set up and staffed the co-sponsored exhibition, including our Peace Pole installation. It opened with a December 1 reception co-hosted with Thailand. I also attended the plenary, 15 side events and the first Youth Review Conference, and joined a walk to the missions of the nine nuclear-armed states.',
     tags: ['tpnw', 'united-nations', 'exhibition'],
-    image: 'photos/revcon/side-event-speaking.jpg',
+    image: 'photos/revcon/speaking-formal-session.jpg',
   },
   {
     id: 'massachusetts-disarmament-network',
@@ -885,6 +891,7 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
   },
   {
     id: 'hiroshima-81-napf',
+    image: 'photos/napf-hiroshima-81-flyer.jpg',
     org: 'nuclearspring',
     type: 'experiences',
     track: 'nuclear',
@@ -897,6 +904,7 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
   },
   {
     id: 'peace-pole-art-tour',
+    rank: 1,
     role: true,
     until: 'present',
     org: 'nuclearspring',
@@ -958,6 +966,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'educating-for-peace-2025',
+    sub: 'sigs',
     image: 'photos/educating-for-peace-2025.jpg',
     org: 'soka',
     type: 'experiences',
@@ -983,12 +992,14 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-nuclear-politics',
+    sub: 'sigs',
+    rank: 2,
     role: true,
     until: '2026',
     org: 'soka',
     type: 'experiences',
     track: 'nuclear',
-    title: 'SIGS Nuclear Politics Program',
+    title: 'Research & Program Assistant, SIGS Nuclear Politics Program',
     date: '2023-06',
     where: 'Soka Institute for Global Solutions',
     summary: 'Facilitator and research assistant for a five-day intensive on nuclear politics, deterrence and disarmament (2023–2026), with CNS, ICAN, IPPNW and survivor testimony. In 2023 I designed and taught the session “From NPT to TPNW; What About the NWC? (In an Era of Russian Aggression).”',
@@ -997,6 +1008,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-research-program-assistant',
+    sub: 'sigs',
     role: true,
     image: 'photos/sigs-cohort.jpg',
     until: '2026',
@@ -1063,6 +1075,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-prea',
+    sub: 'sigs',
     role: true,
     until: '2026',
     org: 'soka',
@@ -1117,6 +1130,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
   {
     id: 'sigs-gce',
+    sub: 'sigs',
     role: true,
     until: '2025',
     org: 'soka',
@@ -1143,6 +1157,18 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   },
 
   /* ================= PHOTOS ================= */
+  { id: 'ph-rc-formal', type: 'photos', pin: true, org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'Speaking in a formal session', where: 'UN Headquarters, New York', date: '2026-12-02', image: 'photos/revcon/speaking-formal-session.jpg' },
+  { id: 'ph-np25-outdoor', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Participants working outdoors', where: 'SIGS Nuclear Politics Program 2025', date: '2025-06-11', image: 'photos/np-2025-outdoor.jpg' },
+  { id: 'ph-np25-risk', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Risk reduction session', where: 'SIGS Nuclear Politics Program 2025', date: '2025-06-11', image: 'photos/np-2025-risk-reduction.jpg' },
+  { id: 'ph-np25-notes', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Goal-setting exercise', where: 'SIGS Nuclear Politics Program 2025', date: '2025-06-09', image: 'photos/np-2025-sticky-notes.jpg' },
+  { id: 'ph-np25-group', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Small-group work', where: 'SIGS Nuclear Politics Program 2025', date: '2025-06-12', image: 'photos/np-2025-groupwork.jpg' },
+  { id: 'ph-np25-circle', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Roundtable of personal and professional experiences', where: 'SIGS Nuclear Politics Program 2025', date: '2025-06-11', image: 'photos/np-2025-circle.jpg' },
+  { id: 'ph-sigs-circle', type: 'photos', pin: true, org: 'soka', event: 'sigs-research-program-assistant', title: 'Dialogue circle with Dr. Andrea Bartoli joining online', where: 'Soka Institute for Global Solutions', date: '2025', image: 'photos/sigs-circle-bartoli.jpg' },
+  { id: 'ph-sigs-ogata', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Dr. Tetsushi Ogata with Dr. Andrea Bartoli online', where: 'Soka Institute for Global Solutions', date: '2025', image: 'photos/sigs-ogata-bartoli.jpg' },
+  { id: 'ph-sigs-auditorium', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Staffing a SIGS conference', where: 'Soka University of America', date: '2025', image: 'photos/sigs-auditorium-staff.jpg' },
+  { id: 'ph-sigs-table', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Table dialogue', where: 'Soka Institute for Global Solutions', date: '2025', image: 'photos/sigs-table-dialogue.jpg' },
+  { id: 'ph-soka-atrium', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Conference reception in Founders Hall', where: 'Soka University of America', date: '2025', image: 'photos/soka-atrium-reception.jpg' },
+  { id: 'ph-hiroshima-flyer', type: 'photos', org: 'nuclearspring', event: 'hiroshima-81-napf', title: 'Event program: 81st anniversary commemoration', where: 'Nuclear Age Peace Foundation & Reverse The Trend', date: '2026-08-06', image: 'photos/napf-hiroshima-81-flyer.jpg' },
   { id: 'ph-np-npt', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Co-leading the “Review of the NPT” session', where: 'SIGS Nuclear Politics Program', date: '2026-06', image: 'photos/np-npt-session.jpg' },
   { id: 'ph-np-2024-hibakusha', type: 'photos', org: 'soka', event: 'sigs-nuclear-politics', title: 'Nuclear Politics 2024 cohort, with a hibakusha survivor joining online', where: 'SIGS Nuclear Politics Program', date: '2024-06', image: 'photos/np-2024-hibakusha.jpg' },
   { id: 'ph-sigs-alumni', type: 'photos', org: 'soka', event: 'sigs-research-program-assistant', title: 'Nuclear Politics alumni reunion call', where: 'Online', date: '2025-12', image: 'photos/sigs-alumni-call.jpg' },
@@ -1159,7 +1185,7 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   { id: 'ph-japan-fireworks', type: 'photos', org: 'soka', event: 'study-abroad-japan', title: 'Summer fireworks', where: 'Japan', date: '2024-08', image: 'photos/japan-fireworks.jpg' },
   { id: 'lens-wisdom', type: 'art', kind: 'lens', title: 'Wisdom, Courage, Compassion', where: 'Soka University of America', image: 'photos/lens/soka-wisdom-sky.jpg' },
   { id: 'art-we-design', type: 'art', title: 'Untitled (We Design, We Steal)', where: 'Collage, magazine and print media', date: '2026', image: 'photos/collage-we-design.jpg', summary: 'Magazine spreads, headlines and found text, cut and layered into one surface.' },
-  { id: 'ph-rc-speaking', type: 'photos', pin: true, org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'Speaking at a side event', where: 'TPNW Review Conference, New York', date: '2026-12-02', image: 'photos/revcon/side-event-speaking.jpg' },
+  { id: 'ph-rc-speaking', type: 'photos', org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'Speaking at a side event', where: 'TPNW Review Conference, New York', date: '2026-12-02', image: 'photos/revcon/side-event-speaking.jpg' },
   { id: 'ph-rc-session', type: 'photos', org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'In session', where: 'UN Headquarters, New York', date: '2026-12-03', image: 'photos/revcon/in-session.jpg' },
   { id: 'ph-rc-plenary-floor', type: 'photos', org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'Attending the plenary', where: 'UN Headquarters, New York', date: '2026-12-04', image: 'photos/revcon/plenary-floor.jpg' },
   { id: 'ph-rc-plenary-hall', type: 'photos', org: 'nuclearspring', event: 'tpnw-revcon-2026', title: 'The plenary hall', where: 'UN Headquarters, New York', date: '2026-12-04', image: 'photos/revcon/plenary-hall.jpg' },

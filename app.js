@@ -117,7 +117,7 @@
   /* Three-part breakdown used by track and organization pages. */
   function breakdown(items) {
     const parts = [
-      ['Work', items.filter(isWork)],
+      ['Work', items.filter(isWork).sort((a, b) => (a.rank || 99) - (b.rank || 99))],
       ['Writing', pinFirst(items.filter(isWriting).filter((e) => !e.archived))],
       ['Involvement', items.filter(isInvolvement)],
       ['Art', items.filter((e) => e.type === 'art')],
@@ -255,7 +255,7 @@
       <div class="page-body">
         ${o.image ? `<figure class="org-hero${o.logo ? ' logo' : ''}"><img src="${esc(o.image)}" alt="${o.logo ? esc(o.name) + ' logo' : ''}"></figure>` : ''}
         ${o.courses ? `<section class="courses-sec">${courses(o).replace('<details class="sub">', '<details class="sub" open>')}</section>` : ''}
-        ${breakdown(items)}
+        ${o.subs ? Object.keys(o.subs).map((sk) => { const sb = o.subs[sk]; const its = items.filter((e) => (e.sub || 'soka') === sk); return `<section class="subsec">${sb.image ? `<figure class="org-hero sub-hero"><img src="${esc(sb.image)}" alt=""></figure>` : ''}<p class="eyebrow">${esc(sb.period)}</p><h2 class="subsec-t">${esc(sb.name)}</h2><p class="subsec-n">${esc(sb.note)}</p>${breakdown(its)}</section>`; }).join('') : breakdown(items)}
         ${older.length ? `<details class="album older"><summary><span>Earlier Coursework</span><span class="count">${older.length}</span></summary>${titleList(older)}</details>` : ''}
         ${o.extras && o.extras.length ? `<section class="part"><div class="cards-pair">${o.extras.map((x) => `<img src="${esc(x.image)}" alt="${esc(x.caption)}" loading="lazy">`).join('')}</div></section>` : ''}
         ${pics.length ? `<section class="part"><div class="sechead"><h2>Photo Archive</h2></div>${albums(pics)}</section>` : ''}
