@@ -72,7 +72,7 @@
   const inTrack = (k) => works.filter((e) => tracksOf(e).includes(k));
   const inOrg = (k) => entries.filter((e) => e.org === k);
   const albumOf = (id) => photos.filter((p) => p.event === id);
-  const linksHtml = (links) => (links && links.length ? `<p class="org-links">${links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</p>` : '');
+  const linksHtml = (links) => (links && links.length ? `<p class="org-links">${links.map((l) => (/^mailto:/.test(l.url) ? `<a href="${esc(l.url)}">${esc(l.label)}</a>` : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)).join('')}</p>` : '');
   const meta = (e) => [kindOf(e), isWriting(e) ? '' : orgShort(e), yearSpan(e)].filter(Boolean).join(' · ');
 
   /* Title-forward card: picture (if any), a short label line, the title. Summaries live on the item's own page. */
@@ -173,7 +173,7 @@
             <a class="btn" href="#/work">See the Work</a>
             <a class="btn ghost" href="#/writing">Read the Writing</a>
           </div>
-          ${SITE.links.length ? `<p class="hero-links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</p>` : ''}
+          ${SITE.links.length ? `<p class="hero-links">${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}${(SITE.contacts || []).length ? `<a href="mailto:${esc(SITE.contacts[0].email)}">Email</a>` : ''}</p>` : ''}
         </div>
         ${SITE.portrait ? `<img class="hero-portrait" src="${esc(SITE.portrait)}" alt="Portrait of ${esc(SITE.name)}">` : ''}
       </section>
@@ -204,6 +204,7 @@
         ${hub('#/art', firstArt ? firstArt.image : '', false, 'Collage & photography', 'Art')}
         ${hub('#/certificates', '', false, 'Training & honors', 'Certificates')}
         ${hub('#/languages', '', false, `${(SITE.languages || []).length} languages`, 'Languages')}
+        ${hub('#/skills', '', false, 'Research, programs, tools', 'Skills')}
       </div></section></div>`;
   }
 
@@ -211,6 +212,8 @@
     return head(title, sub) + `<div class="page-body"><ul class="cv">${rows.map((r) => `<li><span class="cv-t">${esc(r[0])}</span><span class="cv-m">${esc(r[1])}</span></li>`).join('')}</ul></div>`;
   }
   const certificatesPage = () => { document.title = 'Certificates — ' + SITE.name; return listPage('Certificates', '', [...(SITE.certificates || []).map((c) => [c.name, `${c.by} · ${c.date}`])]) + ((SITE.honors || []).length ? `<div class="page-body"><div class="sechead"><h2>Honors</h2></div><ul class="cv">${SITE.honors.map((c) => `<li><span class="cv-t">${esc(c.name)}</span><span class="cv-m">${esc(c.by + ' · ' + c.date)}</span></li>`).join('')}</ul></div>` : ''); };
+  const skillsPage = () => { document.title = 'Skills — ' + SITE.name; return listPage('Skills', '', (SITE.skills || []).map((s) => [s.area, s.items])); };
+  const contactsHtml = () => ((SITE.contacts || []).length ? `<h2 class="h2">Contact</h2><ul class="links">${SITE.contacts.map((x) => `<li>${esc(x.label)}: <a href="mailto:${esc(x.email)}">${esc(x.email)}</a></li>`).join('')}</ul>` : '');
   const languagesPage = () => { document.title = 'Languages — ' + SITE.name; return listPage('Languages', '', (SITE.languages || []).map((l) => [l.name, l.level])); };
 
   function writingPage() {
@@ -349,7 +352,7 @@
       ${SITE.aboutPortrait ? `<img class="about-portrait" src="${esc(SITE.aboutPortrait)}" alt="Portrait of ${esc(SITE.name)}">` : ''}
       <div class="prose">${md(SITE.about)}</div>
       ${SITE.links.length ? `<h2 class="h2">Elsewhere</h2><ul class="links">${SITE.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></li>`).join('')}</ul>` : ''}
-      ${SITE.email ? `<p class="links">Contact: <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>` : ''}
+      ${contactsHtml()}
       ${subscribeBox()}
     </article>`;
   }
@@ -381,6 +384,7 @@
     else if (a === 'work') html = workPage();
     else if (a === 'certificates') html = certificatesPage();
     else if (a === 'languages') html = languagesPage();
+    else if (a === 'skills') html = skillsPage();
     else if (a === 'art') html = artPage();
     else if (a === 'photos') html = photosPage();
     else if (a === 'experiences' || a === 'media') html = archive();
@@ -394,7 +398,7 @@
     markSeparators(app);
     window.scrollTo(0, 0);
     let current = '#/' + (a || '') + (a === 'track' ? '/' + b : '');
-    if (WRITING.includes(a) || ['org', 'certificates', 'languages', 'art'].includes(a)) current = '#/work';
+    if (WRITING.includes(a) || ['org', 'certificates', 'languages', 'skills', 'art'].includes(a)) current = '#/work';
     if (a === 'photos') current = '#/archive';
     if (a === 'read') { const e = byId(b) || {}; const tr = tracksOf(e).find((k) => k !== 'org'); current = isWriting(e) || e.type === 'art' ? '#/work' : tr ? '#/track/' + tr : '#/archive'; }
     document.querySelectorAll('.nav > a, .nav-drop > a').forEach((n) => n.classList.toggle('active', n.getAttribute('href') === current));
@@ -412,7 +416,7 @@
 
   $('#brand').textContent = SITE.name;
   $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(SITE.name)}</span>
-    <span>${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')} · <a href="#/archive">Archive</a> · <a href="#/about">About</a></span>`;
+    <span>${SITE.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(' · ')} · ${(SITE.contacts || []).length ? `<a href="mailto:${esc(SITE.contacts[0].email)}">Email</a> · ` : ''}<a href="#/archive">Archive</a> · <a href="#/about">About</a></span>`;
   window.addEventListener('hashchange', route);
   route();
 })();

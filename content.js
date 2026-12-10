@@ -17,7 +17,20 @@ const SITE = {
   heroArt: 'photos/collage-nuclear.jpg', // faded artwork behind the top of the home page
   aboutArt: 'photos/collage-we-design.jpg', // faded artwork behind the top of the About page
   substackUrl: '', // paste your Substack address here once it exists, e.g. 'https://yourname.substack.com'
-  email: '',       // a public contact email (optional)
+  email: '',       // (older single-email field, unused)
+  contacts: [
+    { label: 'Research & professional', email: 'gabriel.boldizsar@tufts.edu' },
+    { label: 'NuclearSpring', email: 'gboldizsar@xspring.org' },
+  ],
+  skills: [
+    { area: 'Research & analysis', items: 'Legal research (IHL, international criminal law) · qualitative interviewing and thematic analysis · policy synthesis · program evaluation (pre/post survey design and analysis) · OSINT-informed research · translation analysis' },
+    { area: 'Editorial', items: 'Article editing, solicitation and review for a human security journal' },
+    { area: 'Program & event management', items: 'International conference facilitation · logistics and run-of-show · coalition-building · stakeholder coordination · speaker recruitment · permitting research · curriculum design · team coordination' },
+    { area: 'Grant development', items: 'Proposal writing · evaluation metrics · budget narratives · funder research' },
+    { area: 'GIS', items: 'ArcGIS Online · ArcGIS Pro (coursework level)' },
+    { area: 'Communications & design', items: 'Social media strategy and brand development · Canva (advanced) · Adobe Photoshop · WordPress' },
+    { area: 'Software', items: 'SPSS · Microsoft Excel, Word, PowerPoint, SharePoint · Google Workspace' },
+  ],
   links: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/gabriel-boldizsar2004' },
     { label: 'Instagram', url: 'https://www.instagram.com/boldizsaruu/' },
@@ -128,6 +141,7 @@ const ALBUMS = {
   'sigs-nuclear-politics': 'SIGS Nuclear Politics Program',
   'sigs-gce': 'SIGS Global Citizenship Education Conferences',
   'sigs-prea': 'SIGS Peace & Reconciliation in East Asia',
+  'sigs-screenings-exhibition': 'Kantō Earthquake photo exhibition, SIGS',
   'sigs-research-program-assistant': 'SIGS, in general',
   'educating-for-peace-2025': 'Educating for Peace Conference, Boston',
   'issac-border-school': 'Students for Nuclear Disarmament',
@@ -162,6 +176,7 @@ const ORGS = {
     period: '2026 – present',
     summary: 'A Napa-based nonprofit working for nuclear disarmament through art, education and community action. I lead outreach and coalition-building for the Nuclear Disarmament Art Tour, mentor our program assistant and interns, and build the organization’s brand, grants and curriculum.',
     links: [
+      { label: 'Email: gboldizsar@xspring.org', url: 'mailto:gboldizsar@xspring.org' },
       { label: 'nuclearspring.org', url: 'https://nuclearspring.org/' },
       { label: 'Instagram', url: 'https://www.instagram.com/nuclearspringorg/' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/company/nuclearspring/posts/' },
@@ -483,6 +498,71 @@ Much remains unexplored. Logan calls for research on “the attitudes toward nuc
       'Logan, “Elite-Public Gaps,” 593.',
       'Malfrid Braut-Hegghammer, “Proliferating Bias? American Political Science, Nuclear Weapons, and Global Security,” *Journal of Global Security Studies* 4, no. 3 (2019): 391.',
     ],
+  },
+  {
+    id: 'sigs-nuclear-abolition-workshop',
+    type: 'papers',
+    org: 'soka',
+    sub: 'sigs',
+    track: 'nuclear',
+    label: 'Program proposal',
+    title: 'SIGS Nuclear Abolition Workshop: Goals and Funding',
+    date: '2026-03',
+    where: 'Soka Institute for Global Solutions',
+    summary: 'A program and funding proposal I wrote for a SIGS workshop that would bring together youth delegates from nuclear-weapon states, states under the nuclear umbrella, and states that support the TPNW, so the people who will inherit these policies can work through them together.',
+    tags: ['program-design', 'youth', 'sigs'],
+  },
+  {
+    id: 'npt-tpnw-nwc-lecture',
+    type: 'papers',
+    org: 'soka',
+    sub: 'sigs',
+    track: 'nuclear',
+    label: 'Lecture',
+    title: 'From NPT to TPNW: What About a Nuclear Weapons Convention?',
+    date: '2023-06',
+    where: 'SIGS Nuclear Politics Program',
+    summary: 'The session I designed and taught for the 2023 Nuclear Politics Program: how the three main approaches to nuclear weapons fit together, where each falls short, and what Russia’s war on Ukraine means for all of them.',
+    note: 'Taught in 2023 as a discussion-based session. The facts below were checked and corrected in 2026; the slides themselves are not posted.',
+    body: `## Why it matters
+Nuclear weapons sit outside the normal rules of international cooperation. Their existence shapes the balance of power between states, and fear of their spread has tied the world together, for better and for worse. This session compared three answers to that problem: the NPT, the TPNW and a proposed Nuclear Weapons Convention.
+
+## The NPT
+The Treaty on the Non-Proliferation of Nuclear Weapons was negotiated in the Eighteen-Nation Disarmament Committee, opened for signature in 1968 and entered into force in 1970. In 1995 its parties extended it indefinitely. It rests on a bargain:
+
+- **Article I:** the five recognized nuclear-weapon states (the United States, Russia, the United Kingdom, France and China) will not transfer nuclear weapons or help other states acquire them.
+- **Article II:** non-nuclear-weapon states will not acquire them or seek help to do so.
+- **Article III:** non-nuclear-weapon states accept IAEA safeguards on their nuclear material.
+- **Article IV:** every party keeps the right to peaceful nuclear energy.
+- **Article VI:** every party commits to pursue negotiations in good faith on ending the arms race and on nuclear disarmament.
+
+With 191 states parties, it is the most widely joined arms control treaty. India, Pakistan, Israel and South Sudan never joined, and North Korea announced its withdrawal in 2003. In 1963, President Kennedy warned that 15 to 25 states could have nuclear weapons by the 1970s; today there are nine.
+
+## The TPNW
+The Treaty on the Prohibition of Nuclear Weapons is the first treaty to ban nuclear weapons outright. It was adopted in July 2017 by a vote of 122 in favor, one against (the Netherlands) and one abstention (Singapore); none of the nine nuclear-armed states took part. It entered into force in January 2021.
+
+- **Article 1:** bans developing, testing, producing, stockpiling, stationing, transferring, using or threatening to use nuclear weapons, and assisting or encouraging any of these.
+- **Article 2:** each party declares whether it has had nuclear weapons or hosts them.
+- **Article 3:** parties keep their existing IAEA safeguards, at a minimum.
+- **Article 4:** sets out how a nuclear-armed state could join and eliminate its weapons.
+- **Article 5:** national implementation.
+- **Article 6:** assistance to victims of nuclear use and testing, and environmental remediation.
+- **Article 7:** international cooperation and assistance, with a particular responsibility for states that have used or tested nuclear weapons.
+
+## A Nuclear Weapons Convention
+A Model Nuclear Weapons Convention was drafted by lawyers, scientists and physicians in 1997, submitted to the UN by Costa Rica, and updated in 2007 with Malaysia. It would require every state with nuclear weapons to eliminate them in verified phases. Since the TPNW entered into force, most of that energy has moved to the ban treaty, and the convention remains a proposal.
+
+## Questions we discussed
+- Where does the TPNW succeed where the NPT fails, and the other way around? Why do so many more states sit inside one than the other?
+- Russia remains a party to the NPT. What does its war on Ukraine say about how much these treaties can restrain a nuclear-weapon state?
+- Ukraine joined the NPT as a non-nuclear-weapon state in 1994, giving up the Soviet weapons left on its territory in exchange for security assurances under the Budapest Memorandum. What does Russia’s invasion mean for other states weighing that same bargain?`,
+    sources: [
+      'U.S. Department of State, Office of the Historian: The Nuclear Non-Proliferation Treaty (NPT), 1968. https://history.state.gov/milestones/1961-1968/npt',
+      'UN Office for Disarmament Affairs: Treaty on the Non-Proliferation of Nuclear Weapons. https://disarmament.unoda.org/wmd/nuclear/npt/',
+      'UN Office for Disarmament Affairs: Treaty on the Prohibition of Nuclear Weapons. https://disarmament.unoda.org/wmd/nuclear/tpnw/',
+      'Nuclear Threat Initiative: Proposed Nuclear Weapons Convention (NWC). https://www.nti.org/education-center/treaties-and-regimes/proposed-nuclear-weapons-convention-nwc/',
+    ],
+    tags: ['teaching', 'npt', 'tpnw', 'sigs'],
   },
   {
     id: 'icj-memorial-mega-dam',
@@ -902,7 +982,21 @@ The research now shapes my work on NuclearSpring’s Peace Pole Art Tour, where 
     where: 'UN Headquarters, New York',
     summary: 'Civil society observer for NuclearSpring. I pitched “Art as a Catalyst for Nuclear Disarmament” to the Nuclear Age Peace Foundation (approved by ICAN), then set up and staffed the co-sponsored exhibition, including our Peace Pole installation. The exhibition, organized with the Nuclear Age Peace Foundation, was sponsored by the Embassy of Thailand. I attended the plenary, 15 side events and the first Youth Review Conference, and joined a walk to the missions of the nine nuclear-armed states.',
     body: `## In session
-During a formal session, I asked why international humanitarian law and other frameworks still place no clear restriction on the use of nuclear weapons; whether we must look to other sources, or propose a new framework in international human rights or humanitarian law that addresses harms beyond the explosion itself, such as fire and radioactivity; and what role the TPNW can play in that process, now or as a transitional framework.`,
+During a formal session, I asked why international humanitarian law and other frameworks still place no clear restriction on the use of nuclear weapons; whether we must look to other sources, or propose a new framework in international human rights or humanitarian law that addresses harms beyond the explosion itself, such as fire and radioactivity; and what role the TPNW can play in that process, now or as a transitional framework.
+
+## Side events
+I attended 15 side events across five themes:
+
+- **Treaty implementation:** NuclearBan.US; HOPe and ICAN.
+- **Humanitarian consequences and human rights:** Mexico, Austria and the ICRC; Kazakhstan and ICAN; the Marshallese Educational Initiative.
+- **AI and nuclear risk:** CNS; Mexico, Austria and ICAN; Religions for Peace; Disarmisti Esigenti.
+- **Disarmament education:** Senzatomica; CNS at Middlebury with Soka University of America; the Reppy Institute; SGI and IPPNW.
+- **Grassroots and cultural organizing:** NAPF, Back from the Brink, PSR, Mayors for Peace and Peace Boat; “Film as Organizing Tool: The Anti-Nuclear Documentary.”
+
+## Youth, and the streets
+On December 2, I joined the first Youth Review Conference of the TPNW, hosted by Youth4TPNW, with hibakusha testimony, skills workshops and planning toward a lasting mechanism for youth participation. I also attended the Waging Peace Reception with NAPF’s Reverse the Trend, CNS and Youth4TPNW. On December 3, I joined a nonviolent walk to the UN missions of the nine nuclear-armed states.
+
+What I took away from the week is in my policy debrief, [Who Reads the Balance?](#/read/who-reads-the-balance)`,
     tags: ['tpnw', 'united-nations', 'exhibition'],
     image: 'photos/revcon/speaking-formal-session.jpg',
   },
@@ -948,6 +1042,23 @@ During a formal session, I asked why international humanitarian law and other fr
     date: '2026-10-22',
     where: 'Burbank & Los Angeles',
     summary: 'Organizational guest for NuclearSpring at a two-day invitational summit with Hollywood, Health & Society (USC Annenberg). I recorded six interviews with people across the field, including Nicholas Meyer (director, The Day After), Charles Oppenheimer and Dr. Ira Helfand, on how nuclear risk reaches non-specialist audiences.',
+    body: `## The interviews
+I recorded six interviews, among them Nicholas Meyer, director of *The Day After*; Charles Oppenheimer; Dr. Ira Helfand of IPPNW; Dr. Bob Dodge; and Melissa Bumstead of Parents Against Santa Susana Field Lab. Everyone answered the same short set of questions:
+
+- What first made you care about nuclear weapons?
+- In one sentence, what does your work try to change?
+- What do most people get wrong about nuclear weapons?
+- Why do art and storytelling matter on this issue?
+- Finish the sentence: a world without nuclear weapons would be…
+- If you could add one message to the Peace Pole, what would it say?
+
+The answers came from very different places: a family history, a career in film, medicine, and a community still living beside a contaminated nuclear research site. The thread running through all of them was the same one behind the Art Tour: policy alone rarely changes minds, and stories reach people that briefings do not.
+
+## In the room
+Speakers included Nicholas Meyer on how *The Day After* came to be made, and Hamza Chaudhry of the Future of Life Institute on AI and nuclear decision-making, where, as he put it, slowness is a safety feature.
+
+## After the summit
+Within ten days I followed up with eight people I met there, and half wrote back. Those conversations are now part of NuclearSpring’s partner pipeline for the 2027 Art Tour, including possible stops in Los Angeles, Colorado and Lawrence, Kansas.`,
     tags: ['media', 'interviews', 'nuclearspring'],
     image: 'photos/outrider-meyer-interview.jpg',
   },
@@ -1084,6 +1195,45 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     tags: ['conferences', 'research', 'sigs'],
   },
 
+  {
+    id: 'sigs-speaker-series',
+    sub: 'sigs',
+    org: 'soka',
+    type: 'experiences',
+    track: ['conflict', 'nuclear'],
+    title: 'SIGS Seminar & Speaker Series',
+    date: '2023-09',
+    until: '2025',
+    where: 'Soka Institute for Global Solutions',
+    summary: 'I helped run SIGS’s public seminars and lectures for three years: coordinating speakers, facilitating the audience, handling logistics and documenting each session, then joining the dialogue afterward.',
+    body: `## Selected talks
+- **Jean du Preez:** “Morality and Ethics while Discussing Nuclear War, Testing, and Threat of Use of Nuclear Weapons”
+- **Dr. Dongyoun Hwang:** “Re-reading *Song of Arirang*: Toward a Shared Past in East Asia”
+- **Dr. Nahum Chandler:** “The Dignity of Repose: W.E.B. Du Bois and Double Consciousness”
+- **Dr. Andrea Bartoli:** “Insights on Conflict Resolution, Dialogue, and Peace”
+- **Dr. Michael Curtis** (former USAID senior official): “Sustainable Energy for Poverty Reduction, Development, and Security”
+- **SIGS Nobel Peace Series:** “Creating Peace in Times of War,” with members of the Norwegian Nobel Committee and leading nuclear policy scholars`,
+    tags: ['lectures', 'sigs'],
+  },
+  {
+    id: 'sigs-screenings-exhibition',
+    sub: 'sigs',
+    org: 'soka',
+    type: 'experiences',
+    track: ['conflict', 'nuclear'],
+    title: 'Film Screenings & the Kantō Earthquake Photo Exhibition',
+    date: '2025-04-16',
+    where: 'Soka Institute for Global Solutions',
+    summary: 'I staffed SIGS film screenings on nuclear history and memory, and the photo exhibition that opened the 2025 Peace & Reconciliation in East Asia Symposium: Seunghwan Cheon’s documentation of the massacre sites of Koreans during the 1923 Great Kantō Earthquake.',
+    body: `## The exhibition
+Documentary photographer Seunghwan Cheon presented “The Massacre Sites of ‘Rebellious Koreans’ during the 1923 Kantō Great Earthquake,” a multi-year project recording the monuments, sites and stories of a massacre that is still rarely discussed. After his talk and Q&A, visitors walked the exhibition at their own pace. I helped set it up, guided guests and supported the discussion.
+
+## The screenings
+*Downwind*, *The Atomic Cafe*, *A Plastic Ocean*, *In This Corner of the World*, *The Man Who Saved the World*, *Barefoot Gen*, *On the Morning You Wake* and *Grave of the Fireflies*. I handled logistics and audience facilitation, and helped lead the discussions afterward, linking each film to international security, environmental justice and historical accountability.`,
+    tags: ['exhibition', 'film', 'memory', 'sigs'],
+    image: 'photos/kanto-group.jpg',
+  },
+
   /* ---- Conflict prevention & research ---- */
   {
     id: 'crsv-legal-researcher',
@@ -1158,7 +1308,12 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
     title: 'Outstanding Delegate Award, SUAMUNC I',
     date: '2025-03-29',
     where: 'Soka University Model United Nations Conference',
-    summary: 'Represented Argentina on statelessness and Iran’s nuclear program. I also competed at BARMUN (Boston University), LAMUN (UCLA) and NAMUN.',
+    summary: 'Represented Argentina on statelessness and Iran’s nuclear program, and won Outstanding Delegate. I competed at three more conferences and served Soka Model UN as Vice President, Media Manager and Secretary.',
+    body: `## Conferences
+- **NAMUN 2026** (Toronto, February 2026): Australia in the World Bank, on the Narmada Valley Development Project in India.
+- **BARMUN XVIII** (Boston University, November 2025): Afghanistan in the Commission on Crime Prevention and Criminal Justice, on criminalizing and regulating data exploitation in the digital age.
+- **LAMUN XX** (UCLA, April 2025): New Zealand in the UN Office on Drugs and Crime, on access to medicine in times of emergency and crisis.
+- **SUAMUNC I** (Soka University of America, March 2025): Argentina, on statelessness and Iran’s nuclear weapons production. **Outstanding Delegate Award.**`,
     tags: ['model-un', 'award'],
   },
 
@@ -1243,6 +1398,9 @@ Follow NuclearSpring on [Instagram](https://www.instagram.com/nuclearspringorg/)
   { id: 'ph-barmun', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Soka delegation', where: 'BARMUN XVIII, Boston University', date: '2025-11', image: 'photos/barmun-2025.jpg' },
   { id: 'ph-lamun', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Representing New Zealand', where: 'LAMUN XX, UCLA', date: '2025-04-12', image: 'photos/lamun-2025.jpg' },
   { id: 'ph-lamun-group', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'With fellow delegates', where: 'LAMUN XX, UCLA', date: '2025-04-12', image: 'photos/lamun-group.jpg' },
+  { id: 'ph-kanto-group', type: 'photos', org: 'soka', event: 'sigs-screenings-exhibition', title: 'Symposium guests at the exhibition', where: 'Soka University of America', date: '2025-04-16', image: 'photos/kanto-group.jpg' },
+  { id: 'ph-kanto-easels', type: 'photos', org: 'soka', event: 'sigs-screenings-exhibition', title: 'Memorial stones, photographed by Seunghwan Cheon', where: 'Soka University of America', date: '2025-04-16', image: 'photos/kanto-easels.jpg' },
+  { id: 'ph-kanto-monument', type: 'photos', org: 'soka', event: 'sigs-screenings-exhibition', title: 'Monument of Gratitude, Sumida Ward, Tokyo', where: 'Soka University of America', date: '2025-04-16', image: 'photos/kanto-monument.jpg' },
   { id: 'ph-suamunc', type: 'photos', org: 'soka', event: 'suamunc-outstanding-delegate', title: 'Representing Argentina', where: 'SUAMUNC I, Soka University of America', date: '2025-03-29', image: 'photos/suamunc-2025.jpg' },
   { id: 'ph-japan-fireworks', type: 'photos', org: 'soka', event: 'study-abroad-japan', title: 'Summer fireworks', where: 'Japan', date: '2024-08', image: 'photos/japan-fireworks.jpg' },
   { id: 'lens-wisdom', type: 'art', kind: 'lens', title: 'Wisdom, Courage, Compassion', where: 'Soka University of America', image: 'photos/lens/soka-wisdom-sky.jpg' },
