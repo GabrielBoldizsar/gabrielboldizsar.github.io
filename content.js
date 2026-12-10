@@ -101,7 +101,7 @@ const TRACKS = {
     label: 'Nuclear Policy & Disarmament',
     nav: 'Nuclear Policy',
     intro: 'NuclearSpring, the Nuclear Age Peace Foundation, ICAN and the Hiroshima-ICAN Academy, the Soka Institute for Global Solutions and Students for Nuclear Disarmament.',
-    top: ['peace-pole-art-tour', 'sigs-nuclear-politics'],
+    top: ['peace-pole-art-tour', 'who-reads-the-balance'],
     picks: {
       nuclearspring: ['tpnw-revcon-2026', 'nuclear-outrider-summit', 'hiroshima-81-napf', 'asahi-shimbun-2026'],
       soka: ['sigs-nuclear-politics', 'educating-for-peace-2025', 'issac-border-school'],
@@ -375,6 +375,66 @@ None of these steps removes the long-term threat of nuclear war; this is not dis
     ],
   },
 
+  {
+    id: 'who-reads-the-balance',
+    type: 'papers',
+    org: 'fletcher',
+    track: 'nuclear',
+    label: 'Policy debrief',
+    title: 'Who Reads the Balance? Credibility, AI, and U.S. Nuclear Strategy from the First TPNW Review Conference',
+    date: '2026-12-09',
+    where: 'Nuclear Weapons: Technology, Strategy, and Policy (DHP P239), The Fletcher School',
+    summary: 'What an arsenal means depends less on its size than on how states read it. Drawing on the Week 11 readings and sessions I attended at the first TPNW Review Conference, I argue that the most dangerous race is in interpretation, and that AI in early warning is changing how that reading is made.',
+    tags: ['nuclear-policy', 'ai', 'no-first-use', 'tpnw'],
+    image: 'photos/revcon/plenary-floor.jpg',
+    note: 'Policy debrief for Prof. David C. Logan’s course, December 2026, drawing on my notes from the TPNW First Review Conference. Posted as submitted.',
+    body: `From November 30 to December 4, 2026, more than one hundred states and roughly one thousand civil society representatives met in New York for the first Review Conference of the Treaty on the Prohibition of Nuclear Weapons (TPNW).[^1] The Week 11 readings ask how the United States should respond to a shifting nuclear landscape: whether to build more, and whether to promise less. Read alongside the Review Conference, they point to one conclusion: what an arsenal means depends less on its size than on how states read it. As the tools states use to read one another change rapidly, the policies built around them struggle to keep up.
+
+## The Balance Is a Reading, Not a Count
+
+Hal Brands argues that the United States “will probably need more nukes,” due to the fact that by the early 2030s it “will likely face two nuclear peers, not one.” In his account, “Beijing doubled its nuclear arsenal between 2020 and 2023.” In order to remain true to its promise of first use on behalf of its allies, the United States “needs the ability to dominate the escalatory cycle,” which he calls “vital to the credibility of America's global defense posture.”[^2] Credibility, for Brands, is a matter of numbers—and here Logan’s work cuts against this notion. Warhead counts miss a variety of factors, including deployment, yield, and delivery. In 1976, a stockpile count read as near-perfect parity, even though the United States held more than three-quarters of all strategic warheads and the Soviet Union nearly three-quarters of total megatonnage—the same balance, two opposite stories. Expectations of damage diverged even more wildly: one 1961 U.S. assessment placed American fatalities anywhere from “negligible” to 140 million under an essentially unchanged balance.[^3] Once a secure second strike is achieved, superiority “does not confer additional political benefits”; the balance “is often what states make of it.” With this understanding, building to Brands’ numbers buys a reading, not necessarily security, and therefore risks “placing U.S. policy on the path to arms racing once again.”[^4]
+
+## Words Without Actions: The No-First-Use Debate
+
+The no-first-use (NFU) debate shows the same gap between presentation and credibility. Talmadge, Michelini, and Narang find that NFU pledges are credible only when relations are benign or when the pledging state has “virtually no ability” to strike first. Across six cases involving the Soviet Union, China, and India, they find no instance in which an adversary believed a pledge without those conditions.[^5] China’s pledge has not changed since 1964, yet Washington trusted it in some decades and dismissed it in others—the words stay the same; the reading does not. In short, pledges “are credible only when the overall political relationship or military balance makes them largely unnecessary.”[^6] Mount reaches a similar conclusion—that declarations alone are unlikely to change crisis behavior—but draws a more pragmatic diagnosis: “It may be more consequential to do and discuss no first use than it is to say it,” through presidential guidance, stronger nonnuclear options, and legal review, so that a president does not find himself choosing between “nuclear use or surrender.”[^7] Both arguments land on the same point: adversaries read capabilities and conduct, not solely declarations. Still, it is not only adversaries doing the reading: both the Obama and Biden administrations set NFU aside largely because allies feared it would weaken extended deterrence.[^8]
+
+## Redefining Deterrence: The View from the Review Conference
+
+In New York, the point was made on a different account. Austria’s Alexander Kmentt described deterrence as a communication system prone to mistakes and misunderstanding, urging that the conversation move from the abstract to the concrete, and insisted the TPNW be argued as a security treaty—contesting what Logan identifies: the meaning states attach to the weapons. On an earlier panel, he added that terms like “countervalue” sanitize what they describe—turning the destruction of cities into a planning category.[^9] A Hiroshima Peace Institute researcher offered Japan as the test case: eight decades of hibakusha testimony, yet continued reliance on deterrence—an insurance product with undisclosed catastrophic risks, held in place by fear of abandonment: the same allied pressure that kept NFU off the table in Washington. For Washington, this widens the audience for its nuclear policy beyond its adversaries. Talmadge and colleagues note that an NFU pledge might still reassure non-nuclear states looking for progress under the NPT, a benefit their study does not test; the rooms in New York were exactly that audience.[^10]
+
+## Who, or What, Does the Reading: AI and Early Warning
+
+The sharpest exchanges concerned artificial intelligence; a subject the NPT Review Conference had cut from its draft outcome only months earlier. At a December 3 state-sponsored (Austria and Mexico) event, co-hosted by ICAN, Mexico pressed for complete human control over nuclear decisions and urged states to ask not whether AI is beneficial, but whether it makes nuclear use more likely.[^11] Hamza Chaudhry of the Future of Life Institute offered a grounding framing, depicting how the image of an AI wired into U.S. Strategic Command and choosing to launch is unrealistic and not where the danger lies. U.S. policy already rules it out: the 2022 Nuclear Posture Review commits the United States to keeping a human “in the loop” “in all cases” for decisions to initiate or terminate nuclear use. [^12]Instead, narrow machine learning is already embedded in conventional and command systems, at least in the United States (practice in other states is less known), and its use in conventional and defensive roles is a more nuanced debate than the high-risk domain the international community should prioritize. The risk is that generative and agentic systems migrate upward into early warning and assessment, where interpretation is being automated at every step in the name of speed. Also noted was the fact that more data can be mistaken for more understanding, and that speed narrows attention when ambiguity in interpretative high-risk scenarios is highest. His example: a classic wargame: India receives U.S. AI tools while Pakistan rushes to integrate AI into its own nuclear systems. A speaker at a separate session hosted by the James Martin Center for Nonproliferation Studies put it more plainly: no one wants AI to pull the trigger, but the human can remain in the loop while AI controls the loop.[^13]
+
+Here the readings and the Review Conference converge: if the balance is what states make of it, AI changes how it is made: what each side sees, how fast it decides, and how much confidence it places in the available information and interpretive coding all shift, and not necessarily toward accuracy. Logan shows Cold War intelligence errors were large enough that both superpowers may have believed they held superiority at once; faster, no more complete interpretation only shrinks the time to catch such errors. Because adversaries judge restraint by capability, Talmadge and colleagues’ logic carries a warning, even though they do not address AI directly: AI-enabled surveillance that improves the ability to find and track nuclear forces will read as first-use capability, regardless of what a state declares. Chaudhry’s own research makes the same point: “both actual and imagined developments in ISR resulting from AI integration increase the perceived threat of detection” and preemptive attack. Pakistan is the case in point: its dismissal of India’s pledge hardened in the 2010s precisely as Indian satellites, drones, and command and control improved India’s ability to track Pakistani forces.[^14]
+
+## Implications for U.S. Policy
+
+- **Answer China’s buildup with survivability and dialogue, not larger numbers.** Past a secure second strike, expansion of an arsenal mainly feeds the adversary’s worst-case reading and pushes it toward faster, less controllable postures; the United States already believes many of China’s new silo- and submarine-based weapons will be prepared to launch on warning.[^15]
+- **Add restraint where it can be seen.** Mount’s internal NFU logic[^16] extends to artificial intelligence: presidential guidance keeping generative and agentic systems out of early-warning assessment and launch decision chains is policy that can be done before it is said openly.
+- **Put AI and nuclear command and control on the U.**S.-China agenda. Washington and Beijing have already affirmed “the need to maintain human control over the decision to use nuclear weapons”; the next step is to extend that principle from the launch decision to the early-warning assessment that comes before it. An NFU dialogue, which Mount already ties to command and control, is a natural place to begin.[^17]
+
+Brands notes that adversaries are building, but both the readings and the rooms in New York suggest that the most dangerous race is not in warheads; it is the race in which states interpret, and misinterpret, one another. As long as credibility is measured by what an arsenal can do rather than what states say, restraint has to be built into what states actually do, including what they allow machines to see first. And as long as power is defined by what an arsenal can do, the states and communities that never chose that definition will keep asking—as they did in New York—whom that power actually secures.`,
+    sources: [
+      'International Campaign to Abolish Nuclear Weapons (ICAN), “First TPNW Review Conference Concludes Successfully,” accessed December 9, 2026, [icanw.org](https://www.icanw.org/first_tpnw_review_conference_concludes_successfully).',
+      'Hal Brands, “The US Needs More Nukes. Biden Finally Gets That,” Bloomberg Opinion, June 14, 2024, [bloomberg.com](https://www.bloomberg.com/opinion/articles/2024-06-14/us-needs-more-nuclear-weapons-against-china-russia-iran-north-korea).',
+      'David C. Logan, “The Nuclear Balance Is What States Make of It,” International Security 46, no. 4 (2022): 173–75, 181–85, 202–3.',
+      'Logan, “Nuclear Balance,” 175, 214–15.',
+      'Caitlin Talmadge, Lisa Michelini, and Vipin Narang, “When Actions Speak Louder Than Words: Adversary Perceptions of Nuclear No-First-Use Pledges,” International Security 48, no. 4 (2024): 9, 18–21.',
+      'Talmadge, Michelini, and Narang, “When Actions Speak,” 27–34, 44–45.',
+      'Adam Mount, “No First Use Can Still Help to Reduce US-China Nuclear Risks,” Journal for Peace and Nuclear Disarmament 7, no. 1 (2024): 131, 136–38.',
+      'Talmadge, Michelini, and Narang, “When Actions Speak,” 7; Mount, “No First Use,” 134.',
+      'Alexander Kmentt, remarks at “Disarmament Education as the Antidote: Youth Perspectives on the Path Forward” (side event, IPPNW and Soka Gakkai International) and at “Learning from Policy Change: Pathways toward Security without Nuclear Weapons” (side event), First Review Conference of the TPNW, New York, December 2026, author’s notes.',
+      'Toshiya Umehara (Hiroshima Peace Institute), remarks at “Learning from Policy Change,” author’s notes; Talmadge, Michelini, and Narang, “When Actions Speak,” 14.',
+      'Julia Elizabeth Rodríguez Acosta, “Emerging Technologies and the NPT: Assessing AI in the 2026 Review Cycle,” Arms Control Today, October 2026, [armscontrol.org](https://www.armscontrol.org/node/15505;) “Artificial Intelligence and Nuclear Weapons” (side event, Mexico, Austria, and ICAN, First Review Conference of the TPNW, UN Conference Room 6, New York, December 3, 2026), author’s notes, event listing at [icanw.org](https://www.icanw.org/reco_ai_nw_event).',
+      'Arms Control Association, “‘Human in the Loop’ and Nuclear Weapons Use at a Glance,” last reviewed July 2026, [armscontrol.org](https://www.armscontrol.org/factsheets/human-loop-glance), quoting U.S. Department of Defense, 2022 Nuclear Posture Review (Washington, DC, 2022).',
+      'Hamza Chaudhry, remarks at “Artificial Intelligence and Nuclear Weapons,” December 3, 2026, author’s notes; remarks at a side event on artificial intelligence and nuclear weapons hosted by the James Martin Center for Nonproliferation Studies (CNS), First Review Conference of the TPNW, New York, December 2026, author’s notes.',
+      'Logan, “Nuclear Balance,” 197; Hamza Chaudhry and Landon Klein, Artificial Intelligence and Nuclear Weapons: Problem Analysis and US Policy Recommendations (Future of Life Institute, November 14, 2023), 4, [futureoflife.org](https://futureoflife.org/wp-content/uploads/2023/11/FLI_AI_and_Nuclear_Analysis_and_Recommendations.pdf;) Talmadge, Michelini, and Narang, “When Actions Speak,” 40–43.',
+      'Mount, “No First Use,” 132.',
+      'Mount, “No First Use,” 137–38.',
+      'The White House, “Readout of President Joe Biden’s Meeting with President Xi Jinping of the People’s Republic of China,” November 16, 2024, [bidenwhitehouse.archives.gov](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2024/11/16/readout-of-president-joe-bidens-meeting-with-president-xi-jinping-of-the-peoples-republic-of-china/;) Mount, “No First Use,” 139.',
+    ],
+  },
   {
     id: 'who-counts-who-decides-who-pays',
     type: 'papers',
